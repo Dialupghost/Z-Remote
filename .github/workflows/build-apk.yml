@@ -6,9 +6,15 @@ on:
   pull_request:
     branches: ['**']
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional prerelease tag to publish this APK under (e.g. debug-18)'
+        required: false
+        type: string
+        default: ''
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -73,3 +79,16 @@ jobs:
           path: client/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
           if-no-files-found: error
+
+      - name: Publish APK to GitHub Release
+        if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          APK_PATH: client/android/app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          gh release create "$RELEASE_TAG" "$APK_PATH#Z-Remote-debug.apk" \
+            --target "$GITHUB_SHA" \
+            --title "Z-Remote $RELEASE_TAG" \
+            --notes "Installable debug build of Z-Remote. Built from commit $GITHUB_SHA." \
+            --prerelease
