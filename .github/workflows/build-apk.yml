@@ -82,12 +82,20 @@ jobs:
 
       - name: Rename APK
         run: |
-          APK=$(find client -name "*.apk" | head -n 1)
-          if [ -z "$APK" ]; then echo "No APK found"; exit 1; fi
+          echo "=== Final APK search ==="
+          find client -type f \( -name "*.apk" -o -name "*.aab" \) | head -n 20 || true
+          ls -R client/android/app/build 2>&1 | head -n 200 || true
+          APK=$(find client -type f -name "*.apk" | head -n 1)
+          if [ -z "$APK" ]; then
+            APK=$(find client -type f -name "*.aab" | head -n 1)
+            if [ -n "$APK" ]; then echo "Found AAB instead (will rename to apk for install via bundletool): $APK"; fi
+          fi
+          if [ -z "$APK" ]; then echo "No APK/AAB found"; find client -type f | head -n 100; exit 1; fi
           echo "Found $APK"
           cp "$APK" Z-Remote-debug.apk
           cp "$APK" Z-Remote-v1.1-debug.apk
           ls -lh Z-Remote*.apk
+          file Z-Remote-debug.apk || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
