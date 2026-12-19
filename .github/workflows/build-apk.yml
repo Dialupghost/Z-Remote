@@ -66,6 +66,15 @@ jobs:
           ls -lh client/android/app/src/main/java/com/zremote/xbox/ 2>&1 || echo "plugin dir missing"
           cat client/android/app/src/main/AndroidManifest.xml | grep -A2 permission | head -n 20
 
+      - name: Setup Android SDK components
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          sdkmanager --version || echo "sdkmanager not found, trying sdkmanager from cmdline-tools"
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || echo "sdk install via sdkmanager failed, trying alternatives"
+          sdkmanager --list_installed | head -n 20 || true
+
       - name: Grant execute permission for gradlew
         run: chmod +x client/android/gradlew
 
