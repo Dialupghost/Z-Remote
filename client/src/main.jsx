@@ -8,3 +8,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <App />
   </React.StrictMode>
 )
+
+// Handle bfcache resume on Android WebView
+window.addEventListener('zremote-resume', () => {
+  console.log('[Z-Remote] app resumed, re-checking connection')
+})

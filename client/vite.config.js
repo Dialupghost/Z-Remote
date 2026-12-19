@@ -11,7 +11,7 @@ export default defineConfig({
       manifest: {
         name: 'Z-Remote - Xbox Controller',
         short_name: 'Z-Remote',
-        description: 'Control your Xbox One with your phone over WiFi',
+        description: 'Control your Xbox One with your phone over WiFi - smooth browsing',
         theme_color: '#107C10',
         background_color: '#0a0a0a',
         display: 'standalone',
@@ -37,5 +37,8 @@ export default defineConfig({
   preview: {
     host: '0.0.0.0',
     port: 4173
+  },
+  build: {
+    sourcemap: true
   }
 })
