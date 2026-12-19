@@ -49,18 +49,16 @@ export default function Joystick({ label = 'L', size = 128, onMove, onEnd, color
     // normalize -1..1 with deadzone
     let nx = x / maxDist
     let ny = y / maxDist
-    const dead = 0.12
+    const dead = 0.04
     const mag = Math.hypot(nx, ny)
     if (mag < dead) {
       nx = 0; ny = 0
     } else {
-      // re-scale after deadzone
+      // Keep the response close to linear so small thumb movements still move
+      // the Xbox browser cursor past its own built-in dead zone.
       const scale = (mag - dead) / (1 - dead)
       nx = (nx / mag) * scale
       ny = (ny / mag) * scale
-      // smooth cubic for finer control near center
-      nx = Math.sign(nx) * Math.pow(Math.abs(nx), 1.2)
-      ny = Math.sign(ny) * Math.pow(Math.abs(ny), 1.2)
     }
     valueRef.current = { x: nx, y: ny }
     updateVisual()

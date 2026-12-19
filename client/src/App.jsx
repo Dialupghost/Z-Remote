@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useXbox } from './hooks/useXbox'
 import { useNativeXbox } from './hooks/useNativeXbox'
 import { useReliability, useThrottledSticks } from './hooks/useReliability'
@@ -40,6 +40,17 @@ export default function App() {
     hapticLight()
     sendButton(btn)
   }
+  const browserSwipeTimers = useRef([])
+  const browserSwipe = (direction, steps = 1) => {
+    browserSwipeTimers.current.forEach(clearTimeout)
+    browserSwipeTimers.current = []
+    const count = Math.max(1, Math.min(8, steps))
+    for (let i = 0; i < count; i++) {
+      browserSwipeTimers.current.push(setTimeout(() => press(direction), i * 140))
+    }
+  }
+  useEffect(() => () => browserSwipeTimers.current.forEach(clearTimeout), [])
+
   const hold = (btn, isHold) => {
     setHeld(h => ({ ...h, [btn]: isHold }))
     sendButtonHold(btn, isHold)

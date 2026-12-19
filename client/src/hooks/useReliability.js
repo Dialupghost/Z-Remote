@@ -47,18 +47,33 @@ export function useReliability({ status, wsConnected }) {
 // Debounce hook for sticks to avoid flooding Xbox (max ~30hz)
 export function useThrottledSticks(sendSticks, interval = 32) {
   const last = useRef(0)
-  const pending = useRef(null)
+  const pendingValues = useRef({})
+  const timer = useRef(null)
+  const sendRef = useRef(sendSticks)
+  sendRef.current = sendSticks
+
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current)
+  }, [])
+
+  const flush = () => {
+    const values = pendingValues.current
+    pendingValues.current = {}
+    timer.current = null
+    last.current = Date.now()
+    if (Object.keys(values).length) sendRef.current(values)
+  }
+
   return (sticks) => {
-    const now = Date.now()
-    if (now - last.current >= interval) {
-      last.current = now
-      sendSticks(sticks)
-    } else {
-      if (pending.current) clearTimeout(pending.current)
-      pending.current = setTimeout(() => {
-        last.current = Date.now()
-        sendSticks(sticks)
-      }, interval)
+    // Merge partial axis updates so the left/right stick or trigger cannot
+    // overwrite another pending update while sharing the same rate limit.
+    pendingValues.current = { ...pendingValues.current, ...sticks }
+    const wait = interval - (Date.now() - last.current)
+    if (wait <= 0) {
+      if (timer.current) clearTimeout(timer.current)
+      flush()
+    } else if (!timer.current) {
+      timer.current = setTimeout(flush, wait)
     }
   }
 }
