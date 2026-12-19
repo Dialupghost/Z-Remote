@@ -1,0 +1,13 @@
+node_modules/
+dist/
+client/dist/
+client/android/
+client/node_modules/
+server/logs/
+server/node_modules/
+.env
+data/
+*.log
+.DS_Store
+npm-debug.log*
+*.apk
