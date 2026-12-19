@@ -2,9 +2,19 @@ client/android/app/build:
 generated
 intermediates
 outputs
+tmp
 
 client/android/app/build/generated:
+ap_generated_sources
 res
+
+client/android/app/build/generated/ap_generated_sources:
+debug
+
+client/android/app/build/generated/ap_generated_sources/debug:
+out
+
+client/android/app/build/generated/ap_generated_sources/debug/out:
 
 client/android/app/build/generated/res:
 pngs
@@ -27,25 +37,53 @@ client/android/app/build/generated/res/resValues/debug:
 client/android/app/build/intermediates:
 aar_metadata_check
 annotation_processor_list
+apk_ide_redirect_file
+app_metadata
+assets
 compatible_screen_manifest
 compile_and_runtime_not_namespaced_r_class_jar
+compressed_assets
 data_binding_layout_info_type_merge
 data_binding_layout_info_type_package
+desugar_graph
+dex
+dex_archive_input_jar_hashes
+dex_number_of_buckets_file
+duplicate_classes_check
+external_file_lib_dex_archives
+external_libs_dex_archive
+external_libs_dex_archive_with_artifact_transforms
+global_synthetics_dex
+global_synthetics_external_lib
+global_synthetics_external_libs_artifact_transform
+global_synthetics_file_lib
+global_synthetics_mixed_scope
+global_synthetics_project
+global_synthetics_subproject
 incremental
+javac
 local_only_symbol_list
 manifest_merge_blame_file
+merged_java_res
+merged_jni_libs
 merged_manifest
 merged_manifests
 merged_res
 merged_res_blame_folder
+merged_shaders
+mixed_scope_dex_archive
 navigation_json
 packaged_manifests
 packaged_res
 processed_res
+project_dex_archive
 runtime_symbol_list
+signing_config_versions
 source_set_path_map
 stable_resource_ids_file
+sub_project_dex_archive
 symbol_list_with_package_name
+validate_signing_config
 
 client/android/app/build/intermediates/aar_metadata_check:
 debug
@@ -58,6 +96,54 @@ debug
 client/android/app/build/intermediates/annotation_processor_list/debug:
 annotationProcessors.json
 
+client/android/app/build/intermediates/apk_ide_redirect_file:
+debug
+
+client/android/app/build/intermediates/apk_ide_redirect_file/debug:
+redirect.txt
+
+client/android/app/build/intermediates/app_metadata:
+debug
+
+client/android/app/build/intermediates/app_metadata/debug:
+app-metadata.properties
+
+client/android/app/build/intermediates/assets:
+debug
+
+client/android/app/build/intermediates/assets/debug:
+capacitor.config.json
+capacitor.plugins.json
+native-bridge.js
+public
+
+client/android/app/build/intermediates/assets/debug/public:
+assets
+cordova.js
+cordova_plugins.js
+index.html
+manifest.webmanifest
+pwa-192x192.png
+pwa-512x512.png
+registerSW.js
+sw.js
+sw.js.map
+workbox-d8ed3718.js
+workbox-d8ed3718.js.map
+
+client/android/app/build/intermediates/assets/debug/public/assets:
+index-BAA5PCxh.js
+index-BAA5PCxh.js.map
+index-C6nFtvd3.css
+web-BOU4khQU.js
+web-BOU4khQU.js.map
+web-CXcBn1Bp.js
+web-CXcBn1Bp.js.map
+web-D-A25Aab.js
+web-D-A25Aab.js.map
+web-Du7McnPd.js
+web-Du7McnPd.js.map
+
 client/android/app/build/intermediates/compatible_screen_manifest:
 debug
 
@@ -69,6 +155,48 @@ debug
 
 client/android/app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug:
 R.jar
+
+client/android/app/build/intermediates/compressed_assets:
+debug
+
+client/android/app/build/intermediates/compressed_assets/debug:
+out
+
+client/android/app/build/intermediates/compressed_assets/debug/out:
+assets
+
+client/android/app/build/intermediates/compressed_assets/debug/out/assets:
+capacitor.config.json.jar
+capacitor.plugins.json.jar
+native-bridge.js.jar
+public
+
+client/android/app/build/intermediates/compressed_assets/debug/out/assets/public:
+assets
+cordova.js.jar
+cordova_plugins.js.jar
+index.html.jar
+manifest.webmanifest.jar
+pwa-192x192.png.jar
+pwa-512x512.png.jar
+registerSW.js.jar
+sw.js.jar
+sw.js.map.jar
+workbox-d8ed3718.js.jar
+workbox-d8ed3718.js.map.jar
+
+client/android/app/build/intermediates/compressed_assets/debug/out/assets/public/assets:
+index-BAA5PCxh.js.jar
+index-BAA5PCxh.js.map.jar
+index-C6nFtvd3.css.jar
+web-BOU4khQU.js.jar
+web-BOU4khQU.js.map.jar
+web-CXcBn1Bp.js.jar
+web-CXcBn1Bp.js.map.jar
+web-D-A25Aab.js.jar
+web-D-A25Aab.js.map.jar
+web-Du7McnPd.js.jar
+web-Du7McnPd.js.map.jar
 
 client/android/app/build/intermediates/data_binding_layout_info_type_merge:
 debug
@@ -86,8 +214,251 @@ out
 
 client/android/app/build/intermediates/data_binding_layout_info_type_package/debug/out:
 
+client/android/app/build/intermediates/desugar_graph:
+debug
+
+client/android/app/build/intermediates/desugar_graph/debug:
+out
+
+client/android/app/build/intermediates/desugar_graph/debug/out:
+currentProject
+externalLibs
+mixedScopes
+otherProjects
+
+client/android/app/build/intermediates/desugar_graph/debug/out/currentProject:
+dirs_bucket_0
+dirs_bucket_1
+jar_e9d047a5a3936cd627cac9520e5e9c2d5f8a30c979ffcc5b7be79f5b6ed94812_bucket_0
+jar_e9d047a5a3936cd627cac9520e5e9c2d5f8a30c979ffcc5b7be79f5b6ed94812_bucket_1
+
+client/android/app/build/intermediates/desugar_graph/debug/out/currentProject/dirs_bucket_0:
+graph.bin
+
+client/android/app/build/intermediates/desugar_graph/debug/out/currentProject/dirs_bucket_1:
+graph.bin
+
+client/android/app/build/intermediates/desugar_graph/debug/out/currentProject/jar_e9d047a5a3936cd627cac9520e5e9c2d5f8a30c979ffcc5b7be79f5b6ed94812_bucket_0:
+graph.bin
+
+client/android/app/build/intermediates/desugar_graph/debug/out/currentProject/jar_e9d047a5a3936cd627cac9520e5e9c2d5f8a30c979ffcc5b7be79f5b6ed94812_bucket_1:
+graph.bin
+
+client/android/app/build/intermediates/desugar_graph/debug/out/externalLibs:
+
+client/android/app/build/intermediates/desugar_graph/debug/out/mixedScopes:
+
+client/android/app/build/intermediates/desugar_graph/debug/out/otherProjects:
+
+client/android/app/build/intermediates/dex:
+debug
+
+client/android/app/build/intermediates/dex/debug:
+mergeExtDexDebug
+mergeLibDexDebug
+mergeProjectDexDebug
+
+client/android/app/build/intermediates/dex/debug/mergeExtDexDebug:
+classes.dex
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug:
+0
+1
+10
+11
+12
+13
+14
+15
+2
+3
+4
+5
+6
+7
+8
+9
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/0:
+classes.dex
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/1:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/10:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/11:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/12:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/13:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/14:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/15:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/2:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/3:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/4:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/5:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/6:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/7:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/8:
+
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/9:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug:
+0
+1
+10
+11
+12
+13
+14
+15
+2
+3
+4
+5
+6
+7
+8
+9
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/0:
+classes.dex
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/1:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/10:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/11:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/12:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/13:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/14:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/15:
+classes.dex
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/2:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/3:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/4:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/5:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/6:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/7:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/8:
+
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/9:
+
+client/android/app/build/intermediates/dex_archive_input_jar_hashes:
+debug
+
+client/android/app/build/intermediates/dex_archive_input_jar_hashes/debug:
+out
+
+client/android/app/build/intermediates/dex_number_of_buckets_file:
+debug
+
+client/android/app/build/intermediates/dex_number_of_buckets_file/debug:
+out
+
+client/android/app/build/intermediates/duplicate_classes_check:
+debug
+
+client/android/app/build/intermediates/duplicate_classes_check/debug:
+
+client/android/app/build/intermediates/external_file_lib_dex_archives:
+debug
+
+client/android/app/build/intermediates/external_file_lib_dex_archives/debug:
+
+client/android/app/build/intermediates/external_libs_dex_archive:
+debug
+
+client/android/app/build/intermediates/external_libs_dex_archive/debug:
+out
+
+client/android/app/build/intermediates/external_libs_dex_archive/debug/out:
+
+client/android/app/build/intermediates/external_libs_dex_archive_with_artifact_transforms:
+debug
+
+client/android/app/build/intermediates/external_libs_dex_archive_with_artifact_transforms/debug:
+out
+
+client/android/app/build/intermediates/external_libs_dex_archive_with_artifact_transforms/debug/out:
+
+client/android/app/build/intermediates/global_synthetics_dex:
+debug
+
+client/android/app/build/intermediates/global_synthetics_dex/debug:
+
+client/android/app/build/intermediates/global_synthetics_external_lib:
+debug
+
+client/android/app/build/intermediates/global_synthetics_external_lib/debug:
+out
+
+client/android/app/build/intermediates/global_synthetics_external_lib/debug/out:
+
+client/android/app/build/intermediates/global_synthetics_external_libs_artifact_transform:
+debug
+
+client/android/app/build/intermediates/global_synthetics_external_libs_artifact_transform/debug:
+out
+
+client/android/app/build/intermediates/global_synthetics_external_libs_artifact_transform/debug/out:
+
+client/android/app/build/intermediates/global_synthetics_file_lib:
+debug
+
+client/android/app/build/intermediates/global_synthetics_file_lib/debug:
+
+client/android/app/build/intermediates/global_synthetics_mixed_scope:
+debug
+
+client/android/app/build/intermediates/global_synthetics_mixed_scope/debug:
+out
+
+client/android/app/build/intermediates/global_synthetics_mixed_scope/debug/out:
+
+client/android/app/build/intermediates/global_synthetics_project:
+debug
+
+client/android/app/build/intermediates/global_synthetics_project/debug:
+out
+
+client/android/app/build/intermediates/global_synthetics_project/debug/out:
+
+client/android/app/build/intermediates/global_synthetics_subproject:
+debug
+
+client/android/app/build/intermediates/global_synthetics_subproject/debug:
+out
+
+client/android/app/build/intermediates/global_synthetics_subproject/debug/out:
+
 client/android/app/build/intermediates/incremental:
 debug
+debug-mergeJavaRes
+mergeDebugAssets
+mergeDebugJniLibFolders
+mergeDebugShaders
+packageDebug
 
 client/android/app/build/intermediates/incremental/debug:
 mergeDebugResources
@@ -127,391 +498,33 @@ values-et
 values-eu
 values-fa
 values-fi
-values-fr
-values-fr-rCA
-values-gl
-values-gu
-values-h720dp-v13
-values-hdpi-v4
-values-hi
-values-hr
-values-hu
-values-hy
-values-in
-values-is
-values-it
-values-iw
-values-ja
-values-ka
-values-kk
-values-km
-values-kn
-values-ko
-values-ky
-values-land
-values-large-v4
-values-ldltr-v21
-values-lo
-values-lt
-values-lv
-values-mk
-values-ml
-values-mn
-values-mr
-values-ms
-values-my
-values-nb
-values-ne
-values-night-v8
-values-nl
-values-or
-values-pa
-values-pl
-values-port
-values-pt
-values-pt-rBR
-values-pt-rPT
-values-ro
-values-ru
-values-si
-values-sk
-values-sl
-values-sq
-values-sr
-values-sv
-values-sw
-values-sw600dp-v13
-values-ta
-values-te
-values-th
-values-tl
-values-tr
-values-uk
-values-ur
-values-uz
-values-v16
-values-v17
-values-v18
-values-v21
-values-v22
-values-v23
-values-v24
-values-v25
-values-v26
-values-v27
-values-v28
-values-v29
-values-v31
-values-vi
-values-watch-v20
-values-watch-v21
-values-xlarge-v4
-values-zh-rCN
-values-zh-rHK
-values-zh-rTW
-values-zu
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values:
-values.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-af:
-values-af.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-am:
-values-am.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ar:
-values-ar.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-as:
-values-as.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-az:
-values-az.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-b+sr+Latn:
-values-b+sr+Latn.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-be:
-values-be.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bg:
-values-bg.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bn:
-values-bn.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bs:
-values-bs.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ca:
-values-ca.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-cs:
-values-cs.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-da:
-values-da.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-de:
-values-de.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-el:
-values-el.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rAU:
-values-en-rAU.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rCA:
-values-en-rCA.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rGB:
-values-en-rGB.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rIN:
-values-en-rIN.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rXC:
-values-en-rXC.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es:
-values-es.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es-rUS:
-values-es-rUS.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-et:
-values-et.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-eu:
-values-eu.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fa:
-values-fa.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fi:
-values-fi.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr:
-values-fr.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr-rCA:
-values-fr-rCA.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gl:
-values-gl.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gu:
-values-gu.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h720dp-v13:
-values-h720dp-v13.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hdpi-v4:
-values-hdpi-v4.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hi:
-values-hi.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hr:
-values-hr.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hu:
-values-hu.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hy:
-values-hy.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-in:
-values-in.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-is:
-values-is.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-it:
-values-it.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-iw:
-values-iw.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ja:
-values-ja.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ka:
-values-ka.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kk:
-values-kk.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-km:
-values-km.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kn:
-values-kn.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ko:
-values-ko.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ky:
-values-ky.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-land:
-values-land.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-large-v4:
-values-large-v4.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ldltr-v21:
-values-ldltr-v21.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lo:
-values-lo.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lt:
-values-lt.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lv:
-values-lv.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mk:
-values-mk.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ml:
-values-ml.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mn:
-values-mn.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mr:
-values-mr.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ms:
-values-ms.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-my:
-values-my.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nb:
-values-nb.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ne:
-values-ne.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-night-v8:
-values-night-v8.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nl:
-values-nl.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-or:
-values-or.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pa:
-values-pa.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pl:
-values-pl.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-port:
-values-port.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt:
-values-pt.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rBR:
-values-pt-rBR.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rPT:
-values-pt-rPT.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ro:
-values-ro.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ru:
-values-ru.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-si:
-values-si.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sk:
-values-sk.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sl:
-values-sl.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sq:
-values-sq.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sr:
-values-sr.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sv:
-values-sv.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sw:
-values-sw.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sw600dp-v13:
-values-sw600dp-v13.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ta:
-values-ta.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-te:
-values-te.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-th:
-values-th.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tl:
-values-tl.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tr:
-values-tr.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uk:
-values-uk.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ur:
-values-ur.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uz:
-values-uz.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v16:
-values-v16.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v17:
-values-v17.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v18:
-values-v18.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v21:
-values-v21.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v22:
-values-v22.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v23:
-values-v23.xml
-
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v24:
-values-v24.xml
 client/android/capacitor-cordova-android-plugins/build/outputs/logs/manifest-merger-debug-report.txt
+client/android/capacitor-cordova-android-plugins/build/outputs/aar/capacitor-cordova-android-plugins-debug.aar
+client/android/capacitor-cordova-android-plugins/build/intermediates/compile_library_classes_jar/debug/classes.jar
 client/android/capacitor-cordova-android-plugins/build/intermediates/navigation_json/debug/navigation.json
 client/android/capacitor-cordova-android-plugins/build/intermediates/annotation_processor_list/debug/annotationProcessors.json
 client/android/capacitor-cordova-android-plugins/build/intermediates/manifest_merge_blame_file/debug/manifest-merger-blame-debug-report.txt
 client/android/capacitor-cordova-android-plugins/build/intermediates/merged_manifest/debug/AndroidManifest.xml
+client/android/capacitor-cordova-android-plugins/build/intermediates/merged_java_res/debug/feature-capacitor-cordova-android-plugins.jar
+client/android/capacitor-cordova-android-plugins/build/intermediates/annotations_typedef_file/debug/typedefs.txt
 client/android/capacitor-cordova-android-plugins/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
 client/android/capacitor-cordova-android-plugins/build/intermediates/incremental/debug/packageDebugResources/merger.xml
+client/android/capacitor-cordova-android-plugins/build/intermediates/incremental/debug-mergeJavaRes/merge-state
+client/android/capacitor-cordova-android-plugins/build/intermediates/incremental/mergeDebugShaders/merger.xml
+client/android/capacitor-cordova-android-plugins/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml
+client/android/capacitor-cordova-android-plugins/build/intermediates/incremental/packageDebugAssets/merger.xml
 client/android/capacitor-cordova-android-plugins/build/intermediates/aapt_friendly_merged_manifests/debug/aapt/output-metadata.json
 client/android/capacitor-cordova-android-plugins/build/intermediates/aapt_friendly_merged_manifests/debug/aapt/AndroidManifest.xml
 client/android/capacitor-cordova-android-plugins/build/intermediates/local_only_symbol_list/debug/R-def.txt
+client/android/capacitor-cordova-android-plugins/build/intermediates/runtime_library_classes_jar/debug/classes.jar
 client/android/capacitor-cordova-android-plugins/build/intermediates/compile_r_class_jar/debug/R.jar
 client/android/capacitor-cordova-android-plugins/build/intermediates/aar_metadata/debug/aar-metadata.properties
 client/android/capacitor-cordova-android-plugins/build/intermediates/compile_symbol_list/debug/R.txt
 client/android/capacitor-cordova-android-plugins/build/intermediates/symbol_list_with_package_name/debug/package-aware-r.txt
+client/android/capacitor-cordova-android-plugins/build/intermediates/aar_main_jar/debug/classes.jar
+client/android/capacitor-cordova-android-plugins/build/.transforms/789dac602f76cec61096b3d41122282f/results.bin
+client/android/capacitor-cordova-android-plugins/build/.transforms/84e8f7ac8dfa0e1ccfcabb3f404a003e/results.bin
+client/android/capacitor-cordova-android-plugins/build/.transforms/7bdcfc546b5d1ad40365fbc2b4019812/results.bin
 client/android/capacitor-cordova-android-plugins/build.gradle
 client/android/capacitor-cordova-android-plugins/src/main/res/.gitkeep
 client/android/capacitor-cordova-android-plugins/src/main/AndroidManifest.xml
@@ -522,8 +535,16 @@ client/android/.gitignore
 client/android/gradle.properties
 client/android/app/.gitignore
 client/android/app/build/generated/res/pngs/debug/drawable-anydpi-v24/ic_launcher_foreground.xml
+client/android/app/build/tmp/compileDebugJavaWithJavac/previous-compilation-data.bin
 client/android/app/build/.npmkeep
+client/android/app/build/outputs/apk/debug/app-debug.apk
+client/android/app/build/outputs/apk/debug/output-metadata.json
 client/android/app/build/outputs/logs/manifest-merger-debug-report.txt
+client/android/app/build/intermediates/dex_number_of_buckets_file/debug/out
+client/android/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
+client/android/app/build/intermediates/dex/debug/mergeLibDexDebug/0/classes.dex
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
+client/android/app/build/intermediates/dex/debug/mergeProjectDexDebug/15/classes.dex
 client/android/app/build/intermediates/packaged_res/debug/drawable-land-xxxhdpi-v4/splash.png
 client/android/app/build/intermediates/packaged_res/debug/mipmap-xxxhdpi-v4/ic_launcher.png
 client/android/app/build/intermediates/packaged_res/debug/mipmap-xxxhdpi-v4/ic_launcher_round.png
@@ -559,6 +580,7 @@ client/android/app/build/intermediates/packaged_res/debug/mipmap-xhdpi-v4/ic_lau
 client/android/app/build/intermediates/packaged_res/debug/values/values.xml
 client/android/app/build/intermediates/packaged_res/debug/drawable-v24/ic_launcher_foreground.xml
 client/android/app/build/intermediates/stable_resource_ids_file/debug/stableIds.txt
+client/android/app/build/intermediates/javac/debug/classes/com/zremote/xbox/MainActivity.class
 client/android/app/build/intermediates/merged_manifests/debug/output-metadata.json
 client/android/app/build/intermediates/merged_manifests/debug/AndroidManifest.xml
 client/android/app/build/intermediates/processed_res/debug/out/output-metadata.json
@@ -570,7 +592,9 @@ client/android/app/build/intermediates/manifest_merge_blame_file/debug/manifest-
 client/android/app/build/intermediates/merged_manifest/debug/AndroidManifest.xml
 client/android/app/build/intermediates/packaged_manifests/debug/output-metadata.json
 client/android/app/build/intermediates/packaged_manifests/debug/AndroidManifest.xml
+client/android/app/build/intermediates/merged_java_res/debug/base.jar
 client/android/app/build/intermediates/compatible_screen_manifest/debug/output-metadata.json
+client/android/app/build/intermediates/signing_config_versions/debug/signing-config-versions.json
 client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-eu/values-eu.xml
 client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hi/values-hi.xml
 client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pa/values-pa.xml
@@ -674,128 +698,105 @@ client/android/app/build/intermediates/incremental/debug/mergeDebugResources/mer
 client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v16/values-v16.xml
 client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uz/values-uz.xml
 client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v28/values-v28.xml
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v17/values-v17.xml
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ml/values-ml.xml
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values/values.xml
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hu/values-hu.xml
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr/values-fr.xml
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-watch-v21/values-watch-v21.xml
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fa/values-fa.xml
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/compile-file-map.properties
-client/android/app/build/intermediates/incremental/debug/mergeDebugResources/merger.xml
-client/android/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values/values.xml
-client/android/app/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
-client/android/app/build/intermediates/incremental/debug/packageDebugResources/merger.xml
-client/android/app/build/intermediates/local_only_symbol_list/debug/R-def.txt
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-lv.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-v26.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-uk.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-es.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-zh-rHK.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-watch-v20.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-night-v8.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-it.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-my.json
-client/android/app/build/intermediates/merged_res_blame_folder/debug/out/multi-v2/values-iw.json
-	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
-	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
-	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
-	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:67)
-	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:37)
-	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:41)
-	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:74)
-	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
-	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:50)
-	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:28)
-	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.executeDelegateBroadcastingChanges(CaptureStateAfterExecutionStep.java:100)
-	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:72)
-	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:50)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
-	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
-	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:179)
-	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:70)
-	at org.gradle.internal.Either$Right.fold(Either.java:175)
-	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:59)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:68)
-	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:46)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:36)
-	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:25)
-	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:36)
-	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:22)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:91)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:55)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:55)
-	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:37)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
-	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
-	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:77)
-	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:38)
-	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:94)
-	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:49)
-	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:71)
-	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:45)
-	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.executeWithNonEmptySources(SkipEmptyWorkStep.java:177)
-	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:86)
-	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:53)
-	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:32)
-	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:21)
-	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
-	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
-	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:75)
-	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:41)
-	at org.gradle.internal.execution.steps.AssignWorkspaceStep.lambda$execute$0(AssignWorkspaceStep.java:32)
-	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:293)
-	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:30)
-	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:21)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:37)
-	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:27)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:47)
-	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:34)
-	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:146)
-	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:135)
-	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
-	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
-	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
-	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
-	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
-	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:73)
-	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
-	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:337)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:324)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:317)
-	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
-	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
-	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
-	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/splash-screen/android/libs', not found
+Caching disabled for task ':capacitor-splash-screen:bundleDebugAar' because:
+  Build cache is disabled
+Task ':capacitor-splash-screen:bundleDebugAar' is not up-to-date because:
+  No history is available.
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/splash-screen/android/build/intermediates/public_res/debug/public.txt', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/splash-screen/android/build/intermediates/navigation_json_for_aar/debug/navigation.json', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/splash-screen/android/build/intermediates/annotations_zip/debug/annotations.zip', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/splash-screen/android/build/intermediates/merged_consumer_proguard_file/debug/proguard.txt', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/splash-screen/android/build/intermediates/lint_publish_jar/global/lint.jar', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/splash-screen/android/build/intermediates/library_art_profile/debug/baseline-prof.txt', not found
+Resolve mutations for :capacitor-splash-screen:assembleDebug (Thread[Execution worker,5,main]) started.
+:capacitor-splash-screen:assembleDebug (Thread[Execution worker,5,main]) started.
 
+> Task :capacitor-splash-screen:assembleDebug
+Skipping task ':capacitor-splash-screen:assembleDebug' as it has no actions.
+Resolve mutations for :capacitor-status-bar:extractDeepLinksForAarDebug (Thread[Execution worker,5,main]) started.
+:capacitor-status-bar:extractDeepLinksForAarDebug (Thread[Execution worker,5,main]) started.
 
-BUILD FAILED in 54s
-86 actionable tasks: 86 executed
+> Task :capacitor-status-bar:extractDeepLinksForAarDebug
+Caching disabled for task ':capacitor-status-bar:extractDeepLinksForAarDebug' because:
+  Build cache is disabled
+Task ':capacitor-status-bar:extractDeepLinksForAarDebug' is not up-to-date because:
+  No history is available.
+Resolve mutations for :capacitor-status-bar:mergeDebugGeneratedProguardFiles (Thread[Execution worker Thread 3,5,main]) started.
+:capacitor-status-bar:mergeDebugGeneratedProguardFiles (Thread[Execution worker Thread 3,5,main]) started.
+
+> Task :capacitor-status-bar:mergeDebugGeneratedProguardFiles
+Caching disabled for task ':capacitor-status-bar:mergeDebugGeneratedProguardFiles' because:
+  Build cache is disabled
+Task ':capacitor-status-bar:mergeDebugGeneratedProguardFiles' is not up-to-date because:
+  No history is available.
+Resolve mutations for :capacitor-status-bar:mergeDebugConsumerProguardFiles (Thread[Execution worker Thread 3,5,main]) started.
+:capacitor-status-bar:mergeDebugConsumerProguardFiles (Thread[Execution worker Thread 3,5,main]) started.
+
+> Task :capacitor-status-bar:mergeDebugConsumerProguardFiles
+Caching disabled for task ':capacitor-status-bar:mergeDebugConsumerProguardFiles' because:
+  Build cache is disabled
+Task ':capacitor-status-bar:mergeDebugConsumerProguardFiles' is not up-to-date because:
+  No history is available.
+Resolve mutations for :capacitor-status-bar:prepareDebugArtProfile (Thread[Execution worker Thread 3,5,main]) started.
+:capacitor-status-bar:prepareDebugArtProfile (Thread[Execution worker Thread 3,5,main]) started.
+
+> Task :capacitor-status-bar:prepareDebugArtProfile
+Caching disabled for task ':capacitor-status-bar:prepareDebugArtProfile' because:
+  Build cache is disabled
+Task ':capacitor-status-bar:prepareDebugArtProfile' is not up-to-date because:
+  No history is available.
+Resolve mutations for :capacitor-status-bar:prepareLintJarForPublish (Thread[Execution worker Thread 3,5,main]) started.
+:capacitor-status-bar:prepareLintJarForPublish (Thread[Execution worker Thread 3,5,main]) started.
+Resolve mutations for :capacitor-status-bar:mergeDebugJavaResource (Thread[included builds,5,main]) started.
+:capacitor-status-bar:mergeDebugJavaResource (Thread[Execution worker,5,main]) started.
+
+> Task :capacitor-status-bar:prepareLintJarForPublish
+Caching disabled for task ':capacitor-status-bar:prepareLintJarForPublish' because:
+  Build cache is disabled
+Task ':capacitor-status-bar:prepareLintJarForPublish' is not up-to-date because:
+  No history is available.
+
+> Task :capacitor-status-bar:mergeDebugJavaResource
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/status-bar/android/libs', not found
+Caching disabled for task ':capacitor-status-bar:mergeDebugJavaResource' because:
+  Build cache is disabled
+Task ':capacitor-status-bar:mergeDebugJavaResource' is not up-to-date because:
+  No history is available.
+The input changes require a full rebuild for incremental task ':capacitor-status-bar:mergeDebugJavaResource'.
+Resolve mutations for :capacitor-status-bar:syncDebugLibJars (Thread[Execution worker,5,main]) started.
+:capacitor-status-bar:syncDebugLibJars (Thread[Execution worker,5,main]) started.
+
+> Task :capacitor-status-bar:syncDebugLibJars
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/status-bar/android/libs', not found
+Caching disabled for task ':capacitor-status-bar:syncDebugLibJars' because:
+  Build cache is disabled
+Task ':capacitor-status-bar:syncDebugLibJars' is not up-to-date because:
+  No history is available.
+Resolve mutations for :capacitor-status-bar:bundleDebugAar (Thread[Execution worker,5,main]) started.
+:capacitor-status-bar:bundleDebugAar (Thread[Execution worker,5,main]) started.
+
+> Task :capacitor-status-bar:bundleDebugAar
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/status-bar/android/libs', not found
+Caching disabled for task ':capacitor-status-bar:bundleDebugAar' because:
+  Build cache is disabled
+Task ':capacitor-status-bar:bundleDebugAar' is not up-to-date because:
+  No history is available.
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/status-bar/android/build/intermediates/public_res/debug/public.txt', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/status-bar/android/build/intermediates/navigation_json_for_aar/debug/navigation.json', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/status-bar/android/build/intermediates/annotations_zip/debug/annotations.zip', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/status-bar/android/build/intermediates/merged_consumer_proguard_file/debug/proguard.txt', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/status-bar/android/build/intermediates/lint_publish_jar/global/lint.jar', not found
+file or directory '/home/runner/work/Z-Remote/Z-Remote/node_modules/@capacitor/status-bar/android/build/intermediates/library_art_profile/debug/baseline-prof.txt', not found
+Resolve mutations for :capacitor-status-bar:assembleDebug (Thread[Execution worker,5,main]) started.
+:capacitor-status-bar:assembleDebug (Thread[Execution worker Thread 2,5,main]) started.
+
+> Task :capacitor-status-bar:assembleDebug
+Skipping task ':capacitor-status-bar:assembleDebug' as it has no actions.
+AAPT2 aapt2-8.2.1-10154469-linux Daemon #0: shutdown
+AAPT2 aapt2-8.2.1-10154469-linux Daemon #1: shutdown
+
+BUILD SUCCESSFUL in 1m 9s
+212 actionable tasks: 212 executed
 APK search:
+./client/android/app/build/outputs/apk/debug/app-debug.apk
