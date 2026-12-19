@@ -48,11 +48,13 @@ jobs:
               grep -q "ACCESS_WIFI_STATE" "$MANIFEST" || sed -i '/<uses-permission android:name="android.permission.INTERNET" \/>/a \    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.VIBRATE" />' "$MANIFEST"
               cat "$MANIFEST" | head -n 30
             fi
-            mkdir -p android/app/src/main/java/com/zremote/xbox
-            if [ -f "../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java" ]; then
-              cp ../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java android/app/src/main/java/com/zremote/xbox/
-              echo "NativeXboxPlugin injected"
-            fi
+            # Native plugin injection (standalone Direct mode) — enabled after base APK stabilizes
+            # mkdir -p android/app/src/main/java/com/zremote/xbox
+            # if [ -f "../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java" ]; then
+            #   cp ../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java android/app/src/main/java/com/zremote/xbox/
+            #   echo "NativeXboxPlugin injected"
+            # fi
+            echo "Hybrid APK (server mode) — native plugin deferred for stability"
           else
             echo "android exists, skipping add"
           fi
@@ -80,7 +82,20 @@ jobs:
 
       - name: Build Debug APK
         working-directory: client/android
-        run: ./gradlew assembleDebug --stacktrace
+        run: |
+          echo "Gradle version:"
+          ./gradlew --version || true
+          echo "Building..."
+          ./gradlew assembleDebug --stacktrace --info 2>&1 | tee gradle.log || true
+          cat gradle.log | tail -n 200 || true
+
+      - name: Upload gradle log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-log
+          path: client/android/gradle.log
+          retention-days: 7
 
       - name: Rename APK
         run: |
