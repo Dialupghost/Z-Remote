@@ -13,8 +13,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -43,51 +42,35 @@ jobs:
           if [ ! -d android ]; then
             npx cap add android
             MANIFEST="android/app/src/main/AndroidManifest.xml"
-            if [ -f "$MANIFEST" ]; then
-              echo "Patching AndroidManifest..."
-              grep -q "ACCESS_WIFI_STATE" "$MANIFEST" || sed -i '/<uses-permission android:name="android.permission.INTERNET" \/>/a \    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.VIBRATE" />' "$MANIFEST"
-              cat "$MANIFEST" | head -n 30
-            fi
-            # Native plugin injection (standalone Direct mode) — enabled after base APK stabilizes
-            # mkdir -p android/app/src/main/java/com/zremote/xbox
-            # if [ -f "../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java" ]; then
-            #   cp ../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java android/app/src/main/java/com/zremote/xbox/
-            #   echo "NativeXboxPlugin injected"
-            # fi
-            echo "Hybrid APK (server mode) — native plugin deferred for stability"
-          else
-            echo "android exists, skipping add"
+            grep -q "ACCESS_WIFI_STATE" "$MANIFEST" || sed -i '/<uses-permission android:name="android.permission.INTERNET" \/>/a \    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.VIBRATE" />' "$MANIFEST"
           fi
+          # hybrid APK — defer native plugin for stability
+          echo "Platform ready"
 
       - name: Sync Capacitor
         working-directory: client
         run: npx cap sync android
 
-      - name: Verify plugin injection
-        run: |
-          ls -lh client/android/app/src/main/java/com/zremote/xbox/ 2>&1 || echo "plugin dir missing"
-          cat client/android/app/src/main/AndroidManifest.xml | grep -A2 permission | head -n 20
-
-      - name: Setup Android SDK components
+      - name: Setup Android SDK
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          sdkmanager --version || echo "sdkmanager not found, trying sdkmanager from cmdline-tools"
           yes | sdkmanager --licenses || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || echo "sdk install via sdkmanager failed, trying alternatives"
-          sdkmanager --list_installed | head -n 20 || true
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x client/android/gradlew
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
 
       - name: Build Debug APK
         working-directory: client/android
         run: |
-          echo "Gradle version:"
-          ./gradlew --version || true
-          echo "Building..."
-          ./gradlew assembleDebug --stacktrace --info 2>&1 | tee gradle.log || true
-          cat gradle.log | tail -n 200 || true
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace --info 2>&1 | tee gradle.log
+          echo "Gradle exit: $?"
+
+      - name: Debug outputs
+        if: always()
+        run: |
+          ls -lh client/android/app/build/outputs/apk/debug/ 2>&1 || echo "no apk dir"
+          find client -name "*.apk" -o -name "*.aab" | head -n 20 || true
+          cat client/android/gradle.log 2>&1 | tail -n 300 || true
+          cat client/android/gradle.log 2>&1 | grep -i "FAILED\|error" | head -n 50 || true
 
       - name: Upload gradle log
         if: always()
@@ -97,57 +80,16 @@ jobs:
           path: client/android/gradle.log
           retention-days: 7
 
-      - name: Persist gradle log to repo for debugging (always)
-        if: always()
-        run: |
-          if [ -f client/android/gradle.log ]; then
-            cp client/android/gradle.log gradle-last.log || true
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add gradle-last.log || true
-            git diff --cached --quiet || git commit -m "ci: capture gradle log for run ${{ github.run_number }}" || true
-            git push origin HEAD:main || echo "push gradle log failed (branch protected? try force)"
-          else
-            echo "no gradle.log found" | tee gradle-last.log
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add gradle-last.log || true
-            git commit -m "ci: no gradle log for run ${{ github.run_number }}" || true
-            git push origin HEAD:main || true
-          fi
-
-      - name: Debug build outputs
-        if: always()
-        run: |
-          echo "=== pwd ==="; pwd
-          echo "=== client/android contents ==="; ls -lh client/android/ 2>&1 | head -n 50
-          echo "=== find all files ==="; find client/android -type f | head -n 100 || true
-          echo "=== app/build ==="; ls -R client/android/app/build 2>&1 | head -n 100 || echo "no build dir"
-          echo "=== APK search ==="; find . -name "*.apk" -type f | head -n 20 || true
-
       - name: Rename APK
         run: |
-          echo "=== Searching for APK (all locations) ==="
-          find . -type f -name "*.apk" 2>&1 | tee /tmp/apk-find.log || true
-          find . -type f -name "*.aab" 2>&1 | head -n 20 || true
-          echo "=== ls android/app/build ==="
-          ls -lhR client/android/app/build 2>&1 | head -n 200 || echo "no app/build"
-          ls -lh client/android/app/build/outputs/ 2>&1 || true
-          ls -lh client/android/app/build/outputs/apk/ 2>&1 || true
-          ls -lh client/android/app/build/outputs/apk/debug/ 2>&1 || true
-          APK_PATH=$(find . -type f -name "*.apk" | head -n 1)
-          if [ -z "$APK_PATH" ]; then
-            echo "No APK found! But build succeeded — check if gradle produced AAB instead"
-            find client -type f | head -n 100
-            cat client/android/gradle.log 2>&1 | grep -i -E "apk|assemble|FAILED|error" | head -n 100 || true
-            exit 1
-          fi
-          echo "Found APK: $APK_PATH"
-          cp "$APK_PATH" Z-Remote-debug.apk
-          ls -lh Z-Remote-debug.apk
-          cp "$APK_PATH" Z-Remote-v1.1-debug.apk
+          APK=$(find client -name "*.apk" | head -n 1)
+          if [ -z "$APK" ]; then echo "No APK found"; exit 1; fi
+          echo "Found $APK"
+          cp "$APK" Z-Remote-debug.apk
+          cp "$APK" Z-Remote-v1.1-debug.apk
+          ls -lh Z-Remote*.apk
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Z-Remote-debug-apk
@@ -157,44 +99,18 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-      - name: Create Release
-        if: github.ref == 'refs/heads/arena/ae57aded-z-remote' || github.ref == 'refs/heads/main'
+      - name: Release
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/ae57aded-z-remote'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: debug-${{ github.run_number }}
           name: Z-Remote Debug #${{ github.run_number }}
           body: |
-            **Z-Remote v1.1 Debug APK** — built from `${{ github.sha }}`
-
-            ### Install
-            1. Download `Z-Remote-debug.apk`
-            2. On Android: Allow "Install unknown apps" for your browser/files app
-            3. Install APK
-
-            ### Connect
-            - Phone & Xbox on **same WiFi** (not guest/mobile data)
-            - Xbox: **Settings → Devices & connections → Remote features → Enable remote features ON**
-            - Xbox: **Settings → Xbox app preferences → Allow connections from any device**
-            - In app: **Scan** → tap your Xbox → **Connect**
-            - Modes: **Direct** (phone→Xbox UDP, no PC) + **Server** (fallback via Node server on same WiFi)
-
-            ### Features
-            - Pad • Sticks (60fps) • Media • Keyboard • Touchpad
-            - Haptics • keep-awake • offline banner • auto-reconnect
-
-            Debug build — no Play Store signing. For release signing, see `.github/workflows/build-release.yml`
+            **Z-Remote v1.1 Debug APK** — `${{ github.sha }}`
+            Install: allow "Install unknown apps" → Scan → Connect (same WiFi as Xbox, Xbox: Allow any device)
+            Modes: Direct (UDP) + Server (Node fallback). Pad/Sticks/Media/Keyboard/Touchpad, haptics, keep-awake.
           files: |
             Z-Remote-debug.apk
             Z-Remote-v1.1-debug.apk
           prerelease: true
           generate_release_notes: true
-
-      - name: Summary
-        run: |
-          echo "### ✅ Z-Remote APK built" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Download from **Artifacts** (this run) or **Releases** (tagged)" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo '```' >> $GITHUB_STEP_SUMMARY
-          ls -lh Z-Remote-debug.apk >> $GITHUB_STEP_SUMMARY
-          echo '```' >> $GITHUB_STEP_SUMMARY
