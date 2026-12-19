@@ -69,7 +69,6 @@ export default function App() {
             <div>
               <h1 className="text-[15px] font-extrabold tracking-tight leading-none flex items-center gap-1.5">
                 Z-Remote <span className="text-[10px] font-black tracking-[0.16em] px-1.5 py-0.5 rounded-full bg-xbox text-white">XBOX ONE</span>
-                {isNative && <span className="text-[9px] font-black tracking-[0.12em] px-1.5 py-0.5 rounded-full bg-white/10 border border-white/10 text-white/60">APK</span>}
               </h1>
               <p className="text-[11px] text-white/40 font-medium flex items-center gap-1.5">
                 <span className={`w-1.5 h-1.5 rounded-full ${wsConnected || isNative ? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.6)]' : 'bg-red-500'}`} />
@@ -247,13 +246,13 @@ export default function App() {
             <li className="flex gap-2"><span className="text-emerald-400">✓</span> Phone & Xbox on <b className="text-white/60">same Wi-Fi</b> (not guest)</li>
             <li className="flex gap-2"><span className="text-emerald-400">✓</span> Xbox: <b className="text-white/60">Settings → Devices & connections → Remote features → Enable ON</b></li>
             <li className="flex gap-2"><span className="text-emerald-400">✓</span> Xbox: <b className="text-white/60">Xbox app preferences → Allow from any device</b></li>
-            {isNative && <li className="flex gap-2"><span className="text-blue-400">APK</span> Keep phone awake & haptics on — no PC needed in Direct mode</li>}
-            {!isNative && <li className="flex gap-2"><span className="text-white/20">•</span> Web/PWA: keep Node server running on PC/Pi on same network, or use APK Direct mode</li>}
+            {isNative && <li className="flex gap-2"><span className="text-blue-400">✓</span> Keep phone awake for reliable Direct-mode control — no PC needed</li>}
+            {!isNative && <li className="flex gap-2"><span className="text-white/20">•</span> Web/PWA: keep Node server running on PC/Pi on the same network, or use Direct mode on Android</li>}
           </ul>
         </div>
 
         <div className="text-center pt-2 pb-1">
-          <p className="text-[11px] text-white/20">Z-Remote v1.1 • Hybrid + Native • <a href="https://github.com/Dialupghost/Z-Remote" className="underline">GitHub</a> • Debug APK</p>
+          <p className="text-[11px] text-white/20">Z-Remote v1.1 • Direct + Server • <a href="https://github.com/Dialupghost/Z-Remote" className="underline">GitHub</a></p>
           <p className="text-[11px] text-white/10 mt-1">60fps sticks • hold-repeat D-Pad • haptics • heartbeat • keep-awake • auto-reconnect</p>
         </div>
       </main>

@@ -31,7 +31,7 @@ export default function ConnectionPanelNative({ status, consoles, onDiscover, on
 
   return (
     <div className="rounded-[20px] bg-[#111111] border border-white/10 overflow-hidden">
-      {/* Mode switcher - only visible on APK */}
+      {/* Mode switcher is only available in the native Android app. */}
       {isNative && supportsNative && (
         <div className="flex items-center justify-between px-4 py-2 bg-[#0e0e0e] border-b border-white/5">
           <p className="text-[11px] font-black tracking-[0.14em] text-white/40">CONNECTION MODE</p>
@@ -130,7 +130,7 @@ export default function ConnectionPanelNative({ status, consoles, onDiscover, on
             </button>
           </div>
           {isNative && !supportsNative && (
-            <p className="text-[11px] text-white/20 text-center">Direct mode plugin not yet installed — using Server mode. Build APK fresh from GitHub Actions.</p>
+            <p className="text-[11px] text-white/20 text-center">Direct mode is unavailable in this build — using Server mode.</p>
           )}
         </div>
       )}

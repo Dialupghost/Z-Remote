@@ -68,7 +68,7 @@ export function useNativeXbox(wsHook) {
   }, [])
 
   const nativeConnect = useCallback(async (ip) => {
-    if (!NativeXbox) throw new Error('Native Xbox plugin is not installed in this APK')
+    if (!NativeXbox) throw new Error('Native Xbox plugin is not available in this build')
     setNativeStatus(s => ({ ...s, connectionStatus: 'connecting', lastError: null, inputReady: false }))
     try {
       const result = await NativeXbox.connect({ ip })
