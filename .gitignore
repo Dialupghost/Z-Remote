@@ -9,6 +9,7 @@ server/node_modules/
 data/
 *.log
 !gradle-last.log
+!build-diagnostics.log
 .DS_Store
 npm-debug.log*
 *.apk
