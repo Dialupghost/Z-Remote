@@ -1,0 +1,9 @@
+node_modules/
+dist/
+client/dist/
+server/logs/
+.env
+data/
+*.log
+.DS_Store
+npm-debug.log*
