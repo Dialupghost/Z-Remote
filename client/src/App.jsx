@@ -93,7 +93,7 @@ export default function App() {
             <button onClick={() => setShowConnect(v => !v)}
               className={`flex h-10 items-center gap-2 rounded-[13px] border px-3 text-[11px] font-bold transition active:scale-95 ${isConnected ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300' : 'border-white/[0.1] bg-white/[0.06] text-white/85 hover:bg-white/[0.1]'}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${isConnected ? 'bg-emerald-400' : 'bg-white/35'}`} />
-              {isConnected ? 'Live' : 'Connect'}
+              {isConnected ? (status.inputReady ? 'Ready' : 'Linking') : 'Connect'}
             </button>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function App() {
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
             {[
               { id: 'guide', label: 'Guide', btn: 'nexus', icon: '⌘' },
-              { id: 'home', label: 'Home', btn: 'nexus', icon: '⌂' },
+              { id: 'select', label: 'Select', btn: 'a', icon: 'A' },
               { id: 'view', label: 'View', btn: 'view', icon: '▭' },
               { id: 'menu', label: 'Menu', btn: 'menu', icon: '☰' },
               { id: 'up', label: 'Up', btn: 'up', icon: '↑' },
@@ -155,15 +155,14 @@ export default function App() {
         )}
 
         {/* Primary control modes */}
-        <div className="grid grid-cols-4 gap-1 rounded-[18px] border border-white/[0.06] bg-[#101311]/90 p-1.5 shadow-inner shadow-black/20">
+        <div role="tablist" aria-label="Controller modes" className="grid grid-cols-4 gap-1 rounded-[18px] border border-white/[0.06] bg-[#101311]/90 p-1.5 shadow-inner shadow-black/20">
           {[
             { id: 'pad', label: 'Controller', icon: '⌘' },
             { id: 'sticks', label: 'Touch', icon: '◎' },
             { id: 'media', label: 'Media', icon: '▶' },
             { id: 'type', label: 'Keyboard', icon: '⌨' },
           ].map(t => (
-            <button key={t.id} onClick={() => { hapticLight(); setTab(t.id) }}
-              aria-pressed={tab === t.id}
+            <button key={t.id} id={`tab-${t.id}`} role="tab" aria-selected={tab === t.id} aria-controls="panel-${t.id}" tabIndex={tab === t.id ? 0 : -1} onClick={() => { hapticLight(); setTab(t.id) }}
               className={`flex min-h-[58px] flex-col items-center justify-center gap-1 rounded-[13px] transition duration-150 ${tab === t.id ? 'bg-[#1b241d] text-emerald-300 shadow-[0_4px_14px_rgba(0,0,0,0.25)] ring-1 ring-emerald-400/15' : 'text-white/40 hover:bg-white/[0.035] hover:text-white/75'}`}>
               <span className="text-[15px] leading-none">{t.icon}</span>
               <span className="text-[10px] font-semibold tracking-wide">{t.label}</span>
@@ -179,7 +178,7 @@ export default function App() {
         )}
 
         {tab === 'pad' && (
-          <div className="space-y-4 animate-[fadeIn_0.2s_ease]">
+          <div id="panel-pad" role="tabpanel" aria-labelledby="tab-pad" className="space-y-4 animate-[fadeIn_0.2s_ease]">
             <div className="flex gap-2">
               <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; hold('left', true) }} onPointerUp={() => hold('left', false)} onPointerCancel={() => hold('left', false)} onLostPointerCapture={() => hold('left', false)}
                 className={`flex-1 h-11 rounded-[14px] border text-[11px] font-bold tracking-[0.14em] transition active:scale-[0.98] ${held.left ? 'border-emerald-300/25 bg-emerald-500/20 text-emerald-200' : 'border-white/[0.08] bg-white/[0.035] text-white/65'}`}>LB</button>
@@ -213,7 +212,7 @@ export default function App() {
         )}
 
         {tab === 'sticks' && (
-          <div className="space-y-3">
+          <div id="panel-sticks" role="tabpanel" aria-labelledby="tab-sticks" className="space-y-3">
             <div className="ui-card p-4">
               <div className="flex justify-between gap-2">
                 <Joystick label="L" size={132} color="#107C10" onMove={({ x, y }) => handleStick('left', { x, y })} onEnd={() => handleStick('left', { x: 0, y: 0 })} />
@@ -234,7 +233,7 @@ export default function App() {
         )}
 
         {tab === 'media' && (
-          <div className="space-y-3">
+          <div id="panel-media" role="tabpanel" aria-labelledby="tab-media" className="space-y-3">
             <div className="ui-card p-4"><MediaControls onMedia={sendMedia} onIr={sendIr} /></div>
             <div className="ui-card-muted p-3">
               <p className="text-[11px] font-black tracking-[0.14em] text-white/40">QUICK ACTIONS</p>
@@ -247,7 +246,7 @@ export default function App() {
           </div>
         )}
 
-        {tab === 'type' && (<Keyboard onText={sendText} onSubmit={submitText} onCancel={cancelText} textSessionActive={status.textSessionActive} />)}
+        {tab === 'type' && <div id="panel-type" role="tabpanel" aria-labelledby="tab-type"><Keyboard onText={sendText} onSubmit={submitText} onCancel={cancelText} textSessionActive={status.textSessionActive} /></div>}
 
         <details className="ui-card-muted p-3.5">
           <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] font-semibold text-white/55">
@@ -270,16 +269,22 @@ export default function App() {
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.07] bg-[#090b0a]/88 backdrop-blur-2xl">
         <div className="safe-bottom mx-auto flex w-full max-w-[560px] items-center justify-between gap-3 px-4 py-2.5">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <div className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]' : 'bg-white/20'}`} />
-          <span className="text-xs font-semibold text-white/70">{isConnected ? (status.connectedConsole?.name || status.connectedConsole?.ip || 'Xbox') : 'Not connected'}</span>
-          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/30 font-mono">{status.activeApp ? 'APP' : isConnected ? 'DASH' : '—'}</span>
-          {isNative && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-xbox/20 border border-xbox/30 text-xbox font-bold">{mode.toUpperCase()}</span>}
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <button onClick={() => press('b')} aria-label="Back" className="h-10 min-w-10 rounded-full border border-white/[0.08] bg-white/[0.055] px-3 text-[11px] font-bold text-white/80 transition active:scale-95">B</button>
-          <button onClick={() => press('a')} aria-label="Select" className="h-10 min-w-10 rounded-full border border-emerald-300/20 bg-gradient-to-br from-emerald-500 to-emerald-700 px-3 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(16,124,16,0.2)] transition active:scale-95">A</button>
-        </div>
+          <div role="status" aria-live="polite" className="flex min-w-0 items-center gap-2.5">
+            <div className={`h-2 w-2 shrink-0 rounded-full ${isConnected ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]' : 'bg-white/20'}`} />
+            <span className="truncate text-xs font-semibold text-white/70">{isConnected ? (status.connectedConsole?.name || status.connectedConsole?.ip || 'Xbox') : status.connectionStatus === 'connecting' ? 'Connecting…' : 'Not connected'}</span>
+            {isConnected && <span className="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] font-mono text-white/35">{status.activeApp ? 'APP' : 'DASH'}</span>}
+            {isNative && <span className="rounded-full border border-xbox/30 bg-xbox/20 px-1.5 py-0.5 text-[10px] font-bold text-xbox">{mode.toUpperCase()}</span>}
+          </div>
+          {!isConnected ? (
+            <button onClick={() => setShowConnect(true)} disabled={status.connectionStatus === 'connecting'} className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-emerald-500 px-4 text-xs font-bold text-white shadow-[0_4px_14px_rgba(16,124,16,0.24)] transition hover:bg-emerald-400 active:scale-95 disabled:opacity-60">
+              {status.connectionStatus === 'connecting' ? 'Connecting…' : 'Connect Xbox'} <span aria-hidden="true">→</span>
+            </button>
+          ) : (
+            <div className="flex shrink-0 gap-2">
+              <button onClick={() => press('b')} aria-label="Back" className="h-10 min-w-10 rounded-full border border-white/[0.08] bg-white/[0.055] px-3 text-[11px] font-bold text-white/80 transition active:scale-95">B</button>
+              <button onClick={() => press('a')} aria-label="Select" className="h-10 min-w-10 rounded-full border border-emerald-300/20 bg-gradient-to-br from-emerald-500 to-emerald-700 px-3 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(16,124,16,0.2)] transition active:scale-95">A</button>
+            </div>
+          )}
         </div>
       </div>
 

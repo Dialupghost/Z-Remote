@@ -45,8 +45,8 @@ export default function ConnectionPanelNative({ status, consoles, onDiscover, on
               { id: 'native', label: 'Direct' },
               { id: 'hybrid', label: 'Server' }
             ].map(m => (
-              <button key={m.id} onClick={() => setMode(m.id)}
-                className={`px-3 py-1 rounded-full text-xs font-bold transition ${mode === m.id ? 'bg-xbox text-white shadow' : 'text-white/40'}`}>
+              <button key={m.id} onClick={() => setMode(m.id)} aria-pressed={mode === m.id}
+                className={`min-h-10 px-3 rounded-full text-xs font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 ${mode === m.id ? 'bg-xbox text-white shadow' : 'text-white/40'}`}>
                 {m.label}
               </button>
             ))}
@@ -63,28 +63,28 @@ export default function ConnectionPanelNative({ status, consoles, onDiscover, on
         <div className="border-b border-blue-400/10 bg-blue-400/[0.05] px-4 py-3">
           <p className="text-xs font-semibold text-blue-300">🖥️ Server mode — needs Node server on same WiFi</p>
           <div className="flex gap-2 mt-1.5">
-            <input value={customServer} onChange={e => setCustomServer(e.target.value)} placeholder="http://192.168.1.10:3000"
+            <input aria-label="Server address" value={customServer} onChange={e => setCustomServer(e.target.value)} placeholder="http://192.168.1.10:3000"
               className="flex-1 h-8 px-3 rounded-full bg-[#0a0a0a] border border-white/10 text-xs placeholder:text-white/25 focus:outline-none focus:border-blue-500/50" />
-            <button onClick={handleSaveServer} className="h-8 px-3 rounded-full bg-emerald-400 px-3 text-[11px] font-bold text-black">Save</button>
+            <button onClick={handleSaveServer} className="h-10 rounded-full bg-emerald-400 px-4 text-[11px] font-bold text-black transition hover:bg-emerald-300 active:scale-95">Save</button>
           </div>
           {serverError && <p role="alert" className="text-[11px] text-red-300 mt-1">{serverError}</p>}
           {serverUrl && <p className="text-[11px] text-white/30 mt-1 font-mono truncate">Server: {serverUrl}</p>}
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-3 p-4">
+      <div role="status" aria-live="polite" className="flex items-center justify-between gap-3 p-4">
         <div className="flex items-center gap-3">
-          <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.6)]' : isConnecting || isDiscovering ? 'bg-amber-500 animate-pulse' : 'bg-red-500'}`} />
-          <div>
+          <div className={`h-3 w-3 shrink-0 rounded-full ${isConnected ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.6)]' : isConnecting || isDiscovering ? 'bg-amber-500 animate-pulse' : 'bg-red-500'}`} />
+          <div className="min-w-0">
             <p className="text-[13px] font-bold tracking-wide">
               {isConnected ? (status.connectedConsole?.name || 'XBOX CONNECTED') : isConnecting ? 'CONNECTING...' : isDiscovering ? 'SCANNING...' : 'XBOX OFFLINE'}
             </p>
-            <p className="text-[11px] text-white/40 font-mono">
+            <p className="truncate text-[11px] text-white/40 font-mono">
               {isConnected ? `${status.connectedConsole?.ip || '—'} • ${status.inputReady ? 'INPUT READY' : status.lastError || 'PREPARING...'}` : status.lastError || (mode === 'native' ? 'Tap Scan — phone must be on same WiFi as Xbox' : 'Not connected')}
             </p>
           </div>
         </div>
-        <div className={`px-2.5 py-1 rounded-full text-[10px] font-black tracking-widest ${isConnected ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20' : 'bg-white/5 text-white/30 border border-white/10'}`}>
+        <div className={`shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black tracking-widest ${isConnected ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20' : 'bg-white/5 text-white/30 border border-white/10'}`}>
           {isConnected ? (status.inputReady ? 'LIVE' : 'SYNCING') : 'IDLE'}
         </div>
       </div>
@@ -92,11 +92,11 @@ export default function ConnectionPanelNative({ status, consoles, onDiscover, on
       {!isConnected && (
         <div className="px-4 pb-4 space-y-3">
           <div className="flex gap-2">
-            <input value={ip} onChange={e => setIp(e.target.value)} placeholder="Xbox IP — e.g. 192.168.1.42"
+            <input aria-label="Xbox IP address" inputMode="decimal" autoCapitalize="none" value={ip} onChange={e => setIp(e.target.value)} placeholder="Xbox IP — e.g. 192.168.1.42"
               className="flex-1 h-11 px-4 rounded-[13px] border border-white/[0.08] bg-black/20 text-sm placeholder:text-white/30 focus:outline-none focus:border-xbox/50 focus:bg-[#1e1e1e] transition" />
             <button onClick={handleScan} disabled={scanning || isDiscovering}
               className="h-11 px-5 rounded-[12px] bg-white/[0.08] border border-white/[0.08] text-white text-sm font-bold active:scale-[0.98] transition disabled:opacity-50">
-              {scanning ? '…' : 'Scan'}
+              {scanning ? <><span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/25 border-t-white" /><span className="sr-only">Searching</span></> : 'Scan'}
             </button>
           </div>
 

@@ -21,28 +21,32 @@ export default function FaceButtons({ onPress }) {
       {/* Y top */}
       <button
         onClick={() => handle('y')}
-        className="absolute left-1/2 -translate-x-1/2 top-[10%] w-[31%] h-[31%] rounded-full bg-[#FFB900] active:scale-90 transition flex items-center justify-center shadow-[0_5px_14px_rgba(0,0,0,0.35)] shadow-[0_4px_12px_rgba(255,185,0,0.35)]"
+        aria-label="Y button"
+        className="absolute left-1/2 -translate-x-1/2 top-[10%] w-[31%] h-[31%] rounded-full bg-[#FFB900] active:scale-90 transition flex items-center justify-center shadow-[0_4px_12px_rgba(255,185,0,0.35)]"
       >
         <span className="text-[20px] font-black text-black/90">Y</span>
       </button>
       {/* X left */}
       <button
         onClick={() => handle('x')}
-        className="absolute top-1/2 -translate-y-1/2 left-[10%] w-[31%] h-[31%] rounded-full bg-[#0078D7] active:scale-90 transition flex items-center justify-center shadow-[0_5px_14px_rgba(0,0,0,0.35)] shadow-[0_4px_12px_rgba(0,120,215,0.35)]"
+        aria-label="X button"
+        className="absolute top-1/2 -translate-y-1/2 left-[10%] w-[31%] h-[31%] rounded-full bg-[#0078D7] active:scale-90 transition flex items-center justify-center shadow-[0_4px_12px_rgba(0,120,215,0.35)]"
       >
         <span className="text-[20px] font-black text-white">X</span>
       </button>
       {/* B right */}
       <button
         onClick={() => handle('b')}
-        className="absolute top-1/2 -translate-y-1/2 right-[10%] w-[31%] h-[31%] rounded-full bg-[#D83B01] active:scale-90 transition flex items-center justify-center shadow-[0_5px_14px_rgba(0,0,0,0.35)] shadow-[0_4px_12px_rgba(216,59,1,0.35)]"
+        aria-label="B button"
+        className="absolute top-1/2 -translate-y-1/2 right-[10%] w-[31%] h-[31%] rounded-full bg-[#D83B01] active:scale-90 transition flex items-center justify-center shadow-[0_4px_12px_rgba(216,59,1,0.35)]"
       >
         <span className="text-[20px] font-black text-white">B</span>
       </button>
       {/* A bottom */}
       <button
         onClick={() => handle('a')}
-        className="absolute left-1/2 -translate-x-1/2 bottom-[10%] w-[31%] h-[31%] rounded-full bg-[#107C10] active:scale-90 transition flex items-center justify-center shadow-[0_5px_14px_rgba(0,0,0,0.35)] shadow-[0_4px_12px_rgba(16,124,16,0.4)]"
+        aria-label="A button"
+        className="absolute left-1/2 -translate-x-1/2 bottom-[10%] w-[31%] h-[31%] rounded-full bg-[#107C10] active:scale-90 transition flex items-center justify-center shadow-[0_4px_12px_rgba(16,124,16,0.4)]"
       >
         <span className="text-[20px] font-black text-white">A</span>
       </button>
