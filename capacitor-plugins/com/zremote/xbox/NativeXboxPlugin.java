@@ -82,6 +82,7 @@ public class NativeXboxPlugin extends Plugin {
     private long heldButtons;
     private long transientButtons;
     private final Map<Integer, Long> buttonReleaseTokens = new HashMap<>();
+    private final Map<Integer, Long> heldButtonReleaseTokens = new HashMap<>();
     private float leftX, leftY, rightX, rightY, leftTrigger, rightTrigger;
     private long mediaRequestId = 1;
     private int textSessionId, textVersion;
@@ -201,7 +202,18 @@ public class NativeXboxPlugin extends Plugin {
         if (mask == 0) { call.reject("Unsupported button: " + button); return; }
         try {
             requireInputChannel();
-            synchronized (lock) { if (hold) heldButtons |= mask; else heldButtons &= ~mask; sendGamepad(); }
+            synchronized (lock) {
+                if (hold) {
+                    heldButtons |= mask;
+                    long token = System.nanoTime();
+                    heldButtonReleaseTokens.put(mask, token);
+                    scheduleHeldButtonFailsafe(mask, token);
+                } else {
+                    heldButtons &= ~mask;
+                    heldButtonReleaseTokens.remove(mask);
+                }
+                sendGamepad();
+            }
             JSObject result = new JSObject(); result.put("ok", true); call.resolve(result);
         } catch (Exception e) { call.reject(e.getMessage(), e); }
     }
@@ -607,6 +619,26 @@ public class NativeXboxPlugin extends Plugin {
         sendMessage(hex("8f0a"), channel, payload.toByteArray(), nextRequest());
     }
 
+    private void scheduleHeldButtonFailsafe(int mask, long token) {
+        Thread release = new Thread(() -> {
+            try {
+                Thread.sleep(8000);
+                synchronized (lock) {
+                    if (heldButtonReleaseTokens.getOrDefault(mask, 0L) != token) return;
+                    heldButtonReleaseTokens.remove(mask);
+                    heldButtons &= ~mask;
+                    if (connected) sendGamepad();
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (Exception e) {
+                Log.w(TAG, "Held-button safety release failed", e);
+            }
+        }, "native-xbox-held-button-release");
+        release.setDaemon(true);
+        release.start();
+    }
+
     private void sendMessage(byte[] flags, byte[] channel, byte[] payload, long req) throws Exception {
         if (!connected || socket == null || socket.isClosed()) throw new Exception("Not connected");
         ByteArrayOutputStream header = new ByteArrayOutputStream();
@@ -662,7 +694,7 @@ public class NativeXboxPlugin extends Plugin {
             if (heartbeatThread != null) { heartbeatThread.interrupt(); heartbeatThread = null; }
             if (socket != null) { socket.close(); socket = null; }
             xboxAddress = null; aesKey = null; baseIv = null; hmacKey = null; publicKeyBytes = null;
-            heldButtons = 0; transientButtons = 0; buttonReleaseTokens.clear(); leftX = leftY = rightX = rightY = leftTrigger = rightTrigger = 0;
+            heldButtons = 0; transientButtons = 0; buttonReleaseTokens.clear(); heldButtonReleaseTokens.clear(); leftX = leftY = rightX = rightY = leftTrigger = rightTrigger = 0;
             requestNumber = 1; sequenceNumber = 0; participantId = 0; textSessionActive = false; textSessionId = textVersion = 0; lastError = null;
             synchronized (channels) { channels.clear(); }
         }

@@ -20,28 +20,28 @@ export default function FaceButtons({ onPress }) {
 
       {/* Y top */}
       <button
-        onPointerDown={(e) => { e.preventDefault(); handle('y') }}
+        onClick={() => handle('y')}
         className="absolute left-1/2 -translate-x-1/2 top-[10%] w-[52px] h-[52px] rounded-full bg-[#FFB900] active:scale-95 transition flex items-center justify-center shadow-[0_4px_12px_rgba(255,185,0,0.35)]"
       >
         <span className="text-[20px] font-black text-black/90">Y</span>
       </button>
       {/* X left */}
       <button
-        onPointerDown={(e) => { e.preventDefault(); handle('x') }}
+        onClick={() => handle('x')}
         className="absolute top-1/2 -translate-y-1/2 left-[10%] w-[52px] h-[52px] rounded-full bg-[#0078D7] active:scale-95 transition flex items-center justify-center shadow-[0_4px_12px_rgba(0,120,215,0.35)]"
       >
         <span className="text-[20px] font-black text-white">X</span>
       </button>
       {/* B right */}
       <button
-        onPointerDown={(e) => { e.preventDefault(); handle('b') }}
+        onClick={() => handle('b')}
         className="absolute top-1/2 -translate-y-1/2 right-[10%] w-[52px] h-[52px] rounded-full bg-[#D83B01] active:scale-95 transition flex items-center justify-center shadow-[0_4px_12px_rgba(216,59,1,0.35)]"
       >
         <span className="text-[20px] font-black text-white">B</span>
       </button>
       {/* A bottom */}
       <button
-        onPointerDown={(e) => { e.preventDefault(); handle('a') }}
+        onClick={() => handle('a')}
         className="absolute left-1/2 -translate-x-1/2 bottom-[10%] w-[52px] h-[52px] rounded-full bg-[#107C10] active:scale-95 transition flex items-center justify-center shadow-[0_4px_12px_rgba(16,124,16,0.4)]"
       >
         <span className="text-[20px] font-black text-white">A</span>

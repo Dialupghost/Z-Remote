@@ -4,35 +4,48 @@ import { hapticLight, hapticSelection } from '../hooks/useHaptics'
 export default function DPad({ onPress, onHold }) {
   const holdTimers = useRef({})
   const repeatTimers = useRef({})
+  const safetyTimers = useRef({})
+  const activeDirections = useRef(new Set())
 
   const startHold = (dir) => {
+    if (activeDirections.current.has(dir)) return
+    activeDirections.current.add(dir)
     hapticSelection()
     onPress?.(dir)
     if (onHold) onHold(dir, true)
 
-    // after 400ms start repeating every 120ms
+    // Repeat while held, but stop even if Android loses the pointer-up event.
     holdTimers.current[dir] = setTimeout(() => {
+      if (!activeDirections.current.has(dir)) return
       repeatTimers.current[dir] = setInterval(() => {
         hapticLight()
         onPress?.(dir)
       }, 120)
     }, 400)
+    safetyTimers.current[dir] = setTimeout(() => endHold(dir), 8000)
   }
 
   const endHold = (dir) => {
+    if (!activeDirections.current.has(dir)) return
+    activeDirections.current.delete(dir)
     clearTimeout(holdTimers.current[dir])
     clearInterval(repeatTimers.current[dir])
+    clearTimeout(safetyTimers.current[dir])
     if (onHold) onHold(dir, false)
   }
 
   const Btn = ({ dir, icon, className = '' }) => (
     <button
-      onPointerDown={(e) => { e.preventDefault(); startHold(dir) }}
+      onPointerDown={(e) => {
+        e.preventDefault()
+        try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}
+        startHold(dir)
+      }}
       onPointerUp={() => endHold(dir)}
-      onPointerLeave={() => endHold(dir)}
+      onLostPointerCapture={() => endHold(dir)}
       onPointerCancel={() => endHold(dir)}
       onContextMenu={(e) => e.preventDefault()}
-      className={`relative flex items-center justify-center bg-[#1e1e1e] active:bg-[#2a2a2a] border border-white/10 active:border-xbox/40 text-white transition select-none touch-manipulation ${className}`}
+      className={`relative flex items-center justify-center bg-[#1e1e1e] active:bg-[#2a2a2a] border border-white/10 active:border-xbox/40 text-white transition select-none touch-none ${className}`}
       aria-label={dir}
     >
       <span className="text-[18px] leading-none drop-shadow">{icon}</span>
@@ -60,22 +73,22 @@ export default function DPad({ onPress, onHold }) {
 
       {/* diagonal hit areas (invisible) */}
       <button
-        onPointerDown={() => { hapticLight(); onPress?.('up'); onPress?.('left') }}
+        onClick={() => { hapticLight(); onPress?.('up'); onPress?.('left') }}
         className="absolute top-1 left-1 w-[46px] h-[46px] rounded-tl-[18px]"
         aria-label="up-left"
       />
       <button
-        onPointerDown={() => { hapticLight(); onPress?.('up'); onPress?.('right') }}
+        onClick={() => { hapticLight(); onPress?.('up'); onPress?.('right') }}
         className="absolute top-1 right-1 w-[46px] h-[46px] rounded-tr-[18px]"
         aria-label="up-right"
       />
       <button
-        onPointerDown={() => { hapticLight(); onPress?.('down'); onPress?.('left') }}
+        onClick={() => { hapticLight(); onPress?.('down'); onPress?.('left') }}
         className="absolute bottom-1 left-1 w-[46px] h-[46px] rounded-bl-[18px]"
         aria-label="down-left"
       />
       <button
-        onPointerDown={() => { hapticLight(); onPress?.('down'); onPress?.('right') }}
+        onClick={() => { hapticLight(); onPress?.('down'); onPress?.('right') }}
         className="absolute bottom-1 right-1 w-[46px] h-[46px] rounded-br-[18px]"
         aria-label="down-right"
       />

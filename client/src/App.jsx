@@ -100,12 +100,12 @@ export default function App() {
               { id: 'down', label: 'Down', btn: 'down', icon: '↓' },
               { id: 'back', label: 'Back', btn: 'b', icon: '↩' },
             ].map(q => (
-              <button key={q.id} onPointerDown={() => quickAction(q.btn)}
+              <button key={q.id} onClick={() => quickAction(q.btn)}
                 className="shrink-0 h-8 px-3 rounded-full bg-[#1a1a1a] border border-white/10 text-xs font-semibold flex items-center gap-1 active:bg-[#252525] active:scale-[0.98] transition">
                 <span className="text-[11px] opacity-60">{q.icon}</span> {q.label}
               </button>
             ))}
-            <button onPointerDown={() => { hapticLight(); powerOff() }}
+            <button onClick={() => { hapticLight(); powerOff() }}
               className="shrink-0 h-8 px-3 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-bold text-red-400 flex items-center gap-1 active:scale-95 transition">⏻ Power</button>
           </div>
         </div>
@@ -167,9 +167,9 @@ export default function App() {
         {tab === 'pad' && (
           <div className="space-y-3 animate-[fadeIn_0.2s_ease]">
             <div className="flex gap-2">
-              <button onPointerDown={() => hold('left', true)} onPointerUp={() => hold('left', false)} onPointerLeave={() => held.left && hold('left', false)}
+              <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; hold('left', true) }} onPointerUp={() => hold('left', false)} onPointerCancel={() => hold('left', false)} onLostPointerCapture={() => hold('left', false)}
                 className={`flex-1 h-11 rounded-[12px] border font-black text-xs tracking-[0.12em] transition active:scale-[0.98] ${held.left ? 'bg-xbox border-xbox text-white' : 'bg-[#1e1e1e] border-white/10 text-white/70'}`}>LB</button>
-              <button onPointerDown={() => hold('right', true)} onPointerUp={() => hold('right', false)} onPointerLeave={() => held.right && hold('right', false)}
+              <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; hold('right', true) }} onPointerUp={() => hold('right', false)} onPointerCancel={() => hold('right', false)} onLostPointerCapture={() => hold('right', false)}
                 className={`flex-1 h-11 rounded-[12px] border font-black text-xs tracking-[0.12em] transition active:scale-[0.98] ${held.right ? 'bg-xbox border-xbox text-white' : 'bg-[#1e1e1e] border-white/10 text-white/70'}`}>RB</button>
             </div>
             <div className="rounded-[20px] bg-[#111] border border-white/5 p-4">
@@ -177,9 +177,9 @@ export default function App() {
                 <DPad onPress={press} onHold={hold} />
                 <div className="flex flex-col items-center gap-2">
                   <div className="flex gap-2">
-                    <button onPointerDown={() => press('view')} className="w-10 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 flex items-center justify-center active:bg-[#252525] transition"><span className="text-[10px] font-black tracking-widest">VIEW</span></button>
-                    <button onPointerDown={() => press('nexus')} className="w-12 h-12 rounded-full bg-gradient-to-br from-white to-[#e5e5e5] text-black flex items-center justify-center shadow-[0_4px_12px_rgba(255,255,255,0.25)] active:scale-95 transition border border-black/10"><span className="text-[16px] font-black">X</span></button>
-                    <button onPointerDown={() => press('menu')} className="w-10 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 flex items-center justify-center active:bg-[#252525] transition"><span className="text-[10px] font-black tracking-widest">MENU</span></button>
+                    <button onClick={() => press('view')} className="w-10 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 flex items-center justify-center active:bg-[#252525] transition"><span className="text-[10px] font-black tracking-widest">VIEW</span></button>
+                    <button onClick={() => press('nexus')} className="w-12 h-12 rounded-full bg-gradient-to-br from-white to-[#e5e5e5] text-black flex items-center justify-center shadow-[0_4px_12px_rgba(255,255,255,0.25)] active:scale-95 transition border border-black/10"><span className="text-[16px] font-black">X</span></button>
+                    <button onClick={() => press('menu')} className="w-10 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 flex items-center justify-center active:bg-[#252525] transition"><span className="text-[10px] font-black tracking-widest">MENU</span></button>
                   </div>
                   <div className="text-center">
                     <p className="text-[10px] font-bold tracking-[0.14em] text-white/30">XBOX ONE</p>
@@ -189,8 +189,8 @@ export default function App() {
                 <FaceButtons onPress={press} />
               </div>
               <div className="flex gap-2 mt-3">
-                <button onPointerDown={() => throttledSticks({ leftTrigger: 1 })} onPointerUp={() => throttledSticks({ leftTrigger: 0 })} onPointerLeave={() => throttledSticks({ leftTrigger: 0 })} className="flex-1 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525] transition">LT — pull</button>
-                <button onPointerDown={() => throttledSticks({ rightTrigger: 1 })} onPointerUp={() => throttledSticks({ rightTrigger: 0 })} onPointerLeave={() => throttledSticks({ rightTrigger: 0 })} className="flex-1 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525] transition">RT — pull</button>
+                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ leftTrigger: 1 }) }} onPointerUp={() => throttledSticks({ leftTrigger: 0 })} onPointerCancel={() => throttledSticks({ leftTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ leftTrigger: 0 })} className="flex-1 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525] transition">LT — pull</button>
+                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ rightTrigger: 1 }) }} onPointerUp={() => throttledSticks({ rightTrigger: 0 })} onPointerCancel={() => throttledSticks({ rightTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ rightTrigger: 0 })} className="flex-1 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525] transition">RT — pull</button>
               </div>
             </div>
             <div className="rounded-[16px] bg-[#101010] border border-white/5 p-3">
@@ -211,8 +211,8 @@ export default function App() {
                 <Joystick label="R" size={132} color="#0078D7" onMove={({ x, y }) => handleStick('right', { x, y })} onEnd={() => handleStick('right', { x: 0, y: 0 })} />
               </div>
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <button onPointerDown={() => throttledSticks({ leftTrigger: 1 })} onPointerUp={() => throttledSticks({ leftTrigger: 0 })} className="h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525]">LT Hold</button>
-                <button onPointerDown={() => throttledSticks({ rightTrigger: 1 })} onPointerUp={() => throttledSticks({ rightTrigger: 0 })} className="h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525]">RT Hold</button>
+                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ leftTrigger: 1 }) }} onPointerUp={() => throttledSticks({ leftTrigger: 0 })} onPointerCancel={() => throttledSticks({ leftTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ leftTrigger: 0 })} className="h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525]">LT Hold</button>
+                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ rightTrigger: 1 }) }} onPointerUp={() => throttledSticks({ rightTrigger: 0 })} onPointerCancel={() => throttledSticks({ rightTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ rightTrigger: 0 })} className="h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525]">RT Hold</button>
               </div>
               <p className="text-[11px] text-white/25 text-center mt-2">Left = scroll • Right = secondary — 60fps, keep phone awake</p>
             </div>
@@ -231,7 +231,7 @@ export default function App() {
               <p className="text-[11px] font-black tracking-[0.14em] text-white/40">QUICK ACTIONS</p>
               <div className="grid grid-cols-2 gap-2 mt-2">
                 {[['Guide','nexus'],['Home','a'],['Search','view'],['Parties','menu']].map(([label, btn]) => (
-                  <button key={label} onPointerDown={() => press(btn)} className="h-11 rounded-[12px] bg-[#1a1a1a] border border-white/5 text-sm font-semibold active:bg-[#222] transition">{label}</button>
+                  <button key={label} onClick={() => press(btn)} className="h-11 rounded-[12px] bg-[#1a1a1a] border border-white/5 text-sm font-semibold active:bg-[#222] transition">{label}</button>
                 ))}
               </div>
             </div>
@@ -265,8 +265,8 @@ export default function App() {
           {isNative && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-xbox/20 border border-xbox/30 text-xbox font-bold">{mode.toUpperCase()}</span>}
         </div>
         <div className="flex gap-1.5">
-          <button onPointerDown={() => press('a')} className="w-9 h-9 rounded-full bg-xbox text-white font-black text-sm active:scale-95 transition shadow-[0_2px_8px_rgba(16,124,16,0.4)]">A</button>
-          <button onPointerDown={() => press('b')} className="w-9 h-9 rounded-full bg-[#D83B01] text-white font-black text-sm active:scale-95 transition">B</button>
+          <button onClick={() => press('a')} className="w-9 h-9 rounded-full bg-xbox text-white font-black text-sm active:scale-95 transition shadow-[0_2px_8px_rgba(16,124,16,0.4)]">A</button>
+          <button onClick={() => press('b')} className="w-9 h-9 rounded-full bg-[#D83B01] text-white font-black text-sm active:scale-95 transition">B</button>
         </div>
       </div>
 
