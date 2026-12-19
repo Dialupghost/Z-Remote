@@ -55,6 +55,7 @@ import javax.crypto.spec.SecretKeySpec;
 public class NativeXboxPlugin extends Plugin {
     private static final String TAG = "ZRemote-NativeXbox";
     private static final int PORT = 5050;
+    private static final int MAX_SUBNET_PROBES = 256;
     private static final byte[] PRE_SALT = hex("d637f1aae2f0418c");
     private static final byte[] POST_SALT = hex("a8f81a574e228ab7");
     private static final byte[] CORE_CHANNEL = new byte[8];
@@ -273,39 +274,49 @@ public class NativeXboxPlugin extends Plugin {
         try {
             ByteArrayOutputStream payload = new ByteArrayOutputStream(); writeSgString(payload, getLiveId());
             sendMessage(hex("a039"), CORE_CHANNEL, payload.toByteArray(), nextRequest());
+            Thread teardown = new Thread(() -> {
+                try { Thread.sleep(1000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                disconnectInternal(false);
+            }, "native-xbox-poweroff-teardown");
+            teardown.setDaemon(true);
+            teardown.start();
             JSObject result = new JSObject(); result.put("ok", true); call.resolve(result);
         } catch (Exception e) { call.reject(e.getMessage(), e); }
     }
 
     private JSONArray discoverConsoles(String requestedIp) throws Exception {
         DatagramSocket discovery = new DatagramSocket();
-        discovery.setBroadcast(true);
-        discovery.setSoTimeout(180);
-        byte[] request = discoveryRequest();
-        Map<String, JSONObject> found = new HashMap<>();
-        if (requestedIp != null && !requestedIp.isEmpty()) {
-            discovery.send(new DatagramPacket(request, request.length, InetAddress.getByName(requestedIp), PORT));
-        } else {
-            discovery.send(new DatagramPacket(request, request.length, InetAddress.getByName("255.255.255.255"), PORT));
-            for (InetAddress address : subnetAddresses()) {
-                try { discovery.send(new DatagramPacket(request, request.length, address, PORT)); }
-                catch (Exception e) { Log.d(TAG, "Subnet probe skipped " + address); }
+        try {
+            discovery.setBroadcast(true);
+            discovery.setSoTimeout(180);
+            byte[] request = discoveryRequest();
+            Map<String, JSONObject> found = new HashMap<>();
+            if (requestedIp != null && !requestedIp.isEmpty()) {
+                discovery.send(new DatagramPacket(request, request.length, InetAddress.getByName(requestedIp), PORT));
+            } else {
+                discovery.send(new DatagramPacket(request, request.length, InetAddress.getByName("255.255.255.255"), PORT));
+                for (InetAddress address : subnetAddresses()) {
+                    try { discovery.send(new DatagramPacket(request, request.length, address, PORT)); }
+                    catch (Exception e) { Log.d(TAG, "Subnet probe skipped " + address); }
+                }
             }
+            long deadline = System.currentTimeMillis() + (requestedIp != null && !requestedIp.isEmpty() ? 2400 : 3000);
+            byte[] buffer = new byte[8192];
+            while (System.currentTimeMillis() < deadline) {
+                try {
+                    DatagramPacket response = new DatagramPacket(buffer, buffer.length);
+                    discovery.receive(response);
+                    JSONObject parsed = parseDiscovery(response.getData(), response.getLength(), response.getAddress());
+                    if (parsed != null) found.put(parsed.getString("address"), parsed);
+                } catch (SocketTimeoutException timeout) { /* continue until full discovery window */ }
+            }
+            JSONArray results = new JSONArray();
+            for (JSONObject console : found.values()) results.put(console);
+            return results;
+        } finally {
+            discovery.close();
         }
-        long deadline = System.currentTimeMillis() + (requestedIp != null && !requestedIp.isEmpty() ? 2400 : 3000);
-        byte[] buffer = new byte[8192];
-        while (System.currentTimeMillis() < deadline) {
-            try {
-                DatagramPacket response = new DatagramPacket(buffer, buffer.length);
-                discovery.receive(response);
-                JSONObject parsed = parseDiscovery(response.getData(), response.getLength(), response.getAddress());
-                if (parsed != null) found.put(parsed.getString("address"), parsed);
-            } catch (SocketTimeoutException timeout) { /* continue until full discovery window */ }
-        }
-        discovery.close();
-        JSONArray results = new JSONArray();
-        for (JSONObject console : found.values()) results.put(console);
-        return results;
+
     }
 
     private byte[] discoveryRequest() throws Exception {
@@ -354,11 +365,12 @@ public class NativeXboxPlugin extends Plugin {
         baseIv = Arrays.copyOfRange(secret, 16, 32);
         hmacKey = Arrays.copyOfRange(secret, 32, 64);
         publicKeyBytes = publicKeyRaw((ECPublicKey) clientPair.getPublic());
-        liveId = certificate.getSubjectX500Principal().getName();
-        // Match xbox-smartglass-core-node's certificate subject parsing (subject's O value).
-        String[] parts = liveId.split(",");
-        for (String part : parts) if (part.trim().startsWith("O=")) { liveId = part.trim().substring(2); break; }
-        if (liveId.startsWith("z2")) liveId = liveId.substring(2);
+        String subject = certificate.getSubjectX500Principal().getName("RFC2253");
+        // The reference SmartGlass client derives liveId from the certificate subject's /CN= value.
+        liveId = subject.startsWith("CN=") ? subject.substring(3) : subject;
+        int nextAttribute = liveId.indexOf(',');
+        if (nextAttribute >= 0) liveId = liveId.substring(0, nextAttribute);
+        liveId = liveId.replace("\\,", ",").replace("\\=", "=");
     }
 
     private byte[] publicKeyBytes;
@@ -406,19 +418,33 @@ public class NativeXboxPlugin extends Plugin {
     }
 
     private void handleConnectResponse(byte[] packet) throws Exception {
-        ByteBuffer in = ByteBuffer.wrap(packet).order(ByteOrder.BIG_ENDIAN); in.position(4);
-        int length = u16(in); int version = u16(in);
-        if (version != 0 && version != 2) { length = version; version = u16(in); }
-        if (version != 2 || in.remaining() < 16) throw new Exception("Malformed connect response");
-        byte[] responseIv = new byte[16]; in.get(responseIv);
-        byte[] encryptedWithSignature = new byte[in.remaining()]; in.get(encryptedWithSignature);
-        int encryptedLength = encryptedWithSignature.length;
-        if (encryptedLength >= 32 && (encryptedLength - 32) % 16 == 0) encryptedLength -= 32;
-        byte[] encrypted = Arrays.copyOf(encryptedWithSignature, encryptedLength);
+        ByteBuffer in = ByteBuffer.wrap(packet).order(ByteOrder.BIG_ENDIAN);
+        in.position(2);
+        int clearPayloadLength = u16(in);
+        int protectedPayloadLength = u16(in);
+        int version = u16(in);
+        if (version != 2 || in.remaining() < 16 + 16 + 32) throw new Exception("Malformed connect response");
+        byte[] responseIv = new byte[16];
+        in.get(responseIv);
+        int signatureOffset = packet.length - 32;
+        byte[] receivedSignature = Arrays.copyOfRange(packet, signatureOffset, packet.length);
+        byte[] expectedSignature = hmac(Arrays.copyOf(packet, signatureOffset));
+        if (!MessageDigest.isEqual(expectedSignature, receivedSignature)) {
+            throw new Exception("Xbox connect response HMAC verification failed");
+        }
+        int encryptedLength = signatureOffset - in.position();
+        if (encryptedLength <= 0 || encryptedLength % 16 != 0) throw new Exception("Malformed encrypted connect response");
+        byte[] encrypted = Arrays.copyOfRange(packet, in.position(), signatureOffset);
         byte[] plain = unpad16(aesDecrypt(encrypted, aesKey, responseIv));
-        if (plain.length < 8) throw new Exception("Xbox returned a truncated connect response");
+        if (protectedPayloadLength >= 0) {
+            if (plain.length < protectedPayloadLength) throw new Exception("Xbox returned a truncated connect response");
+            plain = Arrays.copyOf(plain, protectedPayloadLength);
+        }
+        if (clearPayloadLength != 16 || plain.length < 8) throw new Exception("Xbox returned a truncated connect response");
         ByteBuffer result = ByteBuffer.wrap(plain).order(ByteOrder.BIG_ENDIAN);
-        int connectResult = u16(result); u16(result); participantId = result.getInt();
+        int connectResult = u16(result);
+        u16(result);
+        participantId = result.getInt();
         if (connectResult != 0) throw new Exception(connectError(connectResult));
         connected = true;
         notifyListeners("status", statusObject());
@@ -452,6 +478,7 @@ public class NativeXboxPlugin extends Plugin {
         if (packet.length < 56) return;
         ByteBuffer in = ByteBuffer.wrap(packet).order(ByteOrder.BIG_ENDIAN);
         in.position(4); int payloadLen = u16(in); long seq = u32(in); int target = in.getInt(); in.getInt();
+        if (target != participantId) return;
         byte[] flags = new byte[2]; in.get(flags); byte[] channel = new byte[8]; in.get(channel);
         sequenceNumber = Math.max(sequenceNumber, seq);
         byte[] signed = Arrays.copyOf(packet, packet.length - 32);
@@ -472,12 +499,17 @@ public class NativeXboxPlugin extends Plugin {
                 Log.i(TAG, "Opened SmartGlass channel " + requestId);
             } else Log.w(TAG, "Xbox rejected channel " + requestId + " result=" + result);
         } else if (flag == 0xaf2b) {
-            if (clear.length >= 4) { textSessionId = ByteBuffer.wrap(clear).order(ByteOrder.BIG_ENDIAN).getInt(); textVersion = clear.length >= 8 ? ByteBuffer.wrap(clear, 4, 4).order(ByteOrder.BIG_ENDIAN).getInt() : 0; }
+            if (clear.length >= 4) textSessionId = ByteBuffer.wrap(clear).order(ByteOrder.BIG_ENDIAN).getInt();
+            textVersion = 0;
             textSessionActive = true;
             JSObject event = new JSObject(); event.put("active", true); event.put("sessionId", textSessionId);
             notifyListeners("textSession", event); notifyListeners("status", statusObject());
         } else if (flag == 0xaf2c && clear.length >= 8) {
-            ByteBuffer textInput = ByteBuffer.wrap(clear).order(ByteOrder.BIG_ENDIAN); textSessionId = textInput.getInt(); textVersion = textInput.getInt();
+            ByteBuffer textInput = ByteBuffer.wrap(clear).order(ByteOrder.BIG_ENDIAN);
+            textSessionId = textInput.getInt();
+            textInput.getInt(); // base version
+            int submittedVersion = textInput.getInt();
+            textVersion = submittedVersion;
             sendTextAck();
         }
     }
@@ -623,20 +655,46 @@ public class NativeXboxPlugin extends Plugin {
 
     private Iterable<InetAddress> subnetAddresses() {
         try {
-            Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
-            while (interfaces.hasMoreElements()) {
-                NetworkInterface ni = interfaces.nextElement(); if (!ni.isUp() || ni.isLoopback()) continue;
+            Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
+            java.util.List<NetworkInterface> interfaces = new java.util.ArrayList<>();
+            while (networkInterfaces.hasMoreElements()) {
+                NetworkInterface ni = networkInterfaces.nextElement();
+                if (ni.isUp() && !ni.isLoopback()) interfaces.add(ni);
+            }
+            Collections.sort(interfaces, (a, b) -> Boolean.compare(!isWifiInterface(a), !isWifiInterface(b)));
+
+            java.util.List<InetAddress> output = new java.util.ArrayList<>();
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            for (NetworkInterface ni : interfaces) {
                 for (java.net.InterfaceAddress entry : ni.getInterfaceAddresses()) {
-                    InetAddress address = entry.getAddress(); short prefix = entry.getNetworkPrefixLength();
-                    if (!(address instanceof Inet4Address) || prefix < 16 || prefix > 30) continue;
-                    byte[] raw = address.getAddress(); int ip = ByteBuffer.wrap(raw).getInt(); int mask = (int) (0xffffffffL << (32 - prefix));
-                    int network = ip & mask; int broadcast = network | ~mask; java.util.List<InetAddress> output = new java.util.ArrayList<>();
-                    for (int candidate = network + 1; candidate < broadcast; candidate++) { if (candidate == ip) continue; output.add(InetAddress.getByAddress(ByteBuffer.allocate(4).putInt(candidate).array())); }
-                    return output;
+                    InetAddress address = entry.getAddress();
+                    short prefix = entry.getNetworkPrefixLength();
+                    if (!(address instanceof Inet4Address) || prefix < 24 || prefix > 30) continue;
+                    byte[] raw = address.getAddress();
+                    int ip = ByteBuffer.wrap(raw).getInt();
+                    int mask = (int) (0xffffffffL << (32 - prefix));
+                    int network = ip & mask;
+                    int broadcast = network | ~mask;
+                    int hosts = broadcast - network - 1;
+                    if (hosts > MAX_SUBNET_PROBES) continue;
+                    for (int candidate = network + 1; candidate < broadcast; candidate++) {
+                        if (candidate == ip) continue;
+                        InetAddress probe = InetAddress.getByAddress(ByteBuffer.allocate(4).putInt(candidate).array());
+                        if (seen.add(probe.getHostAddress())) output.add(probe);
+                        if (output.size() >= MAX_SUBNET_PROBES) return output;
+                    }
                 }
             }
-        } catch (Exception e) { Log.w(TAG, "Could not enumerate Wi-Fi subnet", e); }
-        return Collections.emptyList();
+            return output;
+        } catch (Exception e) {
+            Log.w(TAG, "Could not enumerate Wi-Fi subnet", e);
+            return Collections.emptyList();
+        }
+    }
+
+    private static boolean isWifiInterface(NetworkInterface networkInterface) {
+        String name = networkInterface.getName().toLowerCase(java.util.Locale.US);
+        return name.startsWith("wlan") || name.startsWith("wifi") || name.startsWith("swlan");
     }
 
     private String getLiveId() { return liveId == null ? "" : liveId; }

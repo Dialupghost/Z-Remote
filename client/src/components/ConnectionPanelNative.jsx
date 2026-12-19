@@ -1,11 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Capacitor } from '@capacitor/core'
 
 export default function ConnectionPanelNative({ status, consoles, onDiscover, onConnect, onDisconnect, mode, setMode, supportsNative, serverUrl, saveServerUrl }) {
   const [ip, setIp] = useState('')
   const [customServer, setCustomServer] = useState(serverUrl || '')
+  const [serverError, setServerError] = useState('')
   const [scanning, setScanning] = useState(false)
   const isNative = Capacitor.isNativePlatform()
+
+  useEffect(() => setCustomServer(serverUrl || ''), [serverUrl])
+
+  const handleSaveServer = async () => {
+    try {
+      await saveServerUrl(customServer)
+      setServerError('')
+    } catch (error) {
+      setServerError(error?.message || 'Could not save server URL')
+    }
+  }
 
   const handleScan = async () => {
     setScanning(true)
@@ -48,8 +60,9 @@ export default function ConnectionPanelNative({ status, consoles, onDiscover, on
           <div className="flex gap-2 mt-1.5">
             <input value={customServer} onChange={e => setCustomServer(e.target.value)} placeholder="http://192.168.1.10:3000"
               className="flex-1 h-8 px-3 rounded-full bg-[#0a0a0a] border border-white/10 text-xs placeholder:text-white/25 focus:outline-none focus:border-blue-500/50" />
-            <button onClick={() => saveServerUrl(customServer)} className="h-8 px-3 rounded-full bg-white text-black text-xs font-bold">Save</button>
+            <button onClick={handleSaveServer} className="h-8 px-3 rounded-full bg-white text-black text-xs font-bold">Save</button>
           </div>
+          {serverError && <p role="alert" className="text-[11px] text-red-300 mt-1">{serverError}</p>}
           {serverUrl && <p className="text-[11px] text-white/30 mt-1 font-mono truncate">Server: {serverUrl}</p>}
         </div>
       )}
