@@ -89,13 +89,22 @@ jobs:
           ./gradlew assembleDebug --stacktrace --info 2>&1 | tee gradle.log || true
           cat gradle.log | tail -n 200 || true
 
-      - name: Upload gradle log on failure
-        if: failure()
+      - name: Upload gradle log
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: gradle-log
           path: client/android/gradle.log
           retention-days: 7
+
+      - name: Debug build outputs
+        if: always()
+        run: |
+          echo "=== pwd ==="; pwd
+          echo "=== client/android contents ==="; ls -lh client/android/ 2>&1 | head -n 50
+          echo "=== find all files ==="; find client/android -type f | head -n 100 || true
+          echo "=== app/build ==="; ls -R client/android/app/build 2>&1 | head -n 100 || echo "no build dir"
+          echo "=== APK search ==="; find . -name "*.apk" -type f | head -n 20 || true
 
       - name: Rename APK
         run: |
@@ -103,7 +112,7 @@ jobs:
           find . -name "*.apk" -type f | head -n 20 || true
           ls -lh client/android/app/build/outputs/apk/debug/ 2>&1 || true
           APK_PATH=$(find . -name "*.apk" -type f | head -n 1)
-          if [ -z "$APK_PATH" ]; then echo "No APK found!"; ls -R client/android/app/build 2>&1 | head -n 50; exit 1; fi
+          if [ -z "$APK_PATH" ]; then echo "No APK found! Listing..."; find . -type f -name "*.apk" 2>&1; ls -lhR client/android 2>&1 | head -n 100; exit 1; fi
           echo "Found APK: $APK_PATH"
           cp "$APK_PATH" Z-Remote-debug.apk
           ls -lh Z-Remote-debug.apk
