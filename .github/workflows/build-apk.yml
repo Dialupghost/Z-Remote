@@ -49,8 +49,8 @@ jobs:
               cat "$MANIFEST" | head -n 30
             fi
             mkdir -p android/app/src/main/java/com/zremote/xbox
-            if [ -f "../../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java" ]; then
-              cp ../../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java android/app/src/main/java/com/zremote/xbox/
+            if [ -f "../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java" ]; then
+              cp ../capacitor-plugins/com/zremote/xbox/NativeXboxPlugin.java android/app/src/main/java/com/zremote/xbox/
               echo "NativeXboxPlugin injected"
             fi
           else
