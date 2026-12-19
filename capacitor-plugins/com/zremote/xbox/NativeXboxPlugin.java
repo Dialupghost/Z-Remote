@@ -71,6 +71,7 @@ public class NativeXboxPlugin extends Plugin {
     private volatile Thread heartbeatThread;
     private volatile long lastPacketAt;
     private volatile String handshakeFailure;
+    private volatile String lastError;
     private DatagramSocket socket;
     private InetAddress xboxAddress;
     private String xboxName = "Xbox";
@@ -461,15 +462,30 @@ public class NativeXboxPlugin extends Plugin {
         for (int i = 0; i < CHANNELS.length; i++) {
             final int index = i;
             new Thread(() -> {
-                try {
-                    Thread.sleep(160L * index);
-                    if (!connected) return;
-                    String[] definition = CHANNELS[index];
-                    ByteArrayOutputStream payload = new ByteArrayOutputStream();
-                    writeU32(payload, Integer.parseInt(definition[1])); writeU32(payload, 0);
-                    writeBytes(payload, hex(definition[2])); writeU32(payload, 0);
-                    sendMessage(hex("a026"), CORE_CHANNEL, payload.toByteArray(), nextRequest());
-                } catch (Exception e) { Log.w(TAG, "Channel request failed", e); }
+                String[] definition = CHANNELS[index];
+                int requestId = Integer.parseInt(definition[1]);
+                for (int attempt = 0; attempt < 6; attempt++) {
+                    try {
+                        if (attempt > 0) Thread.sleep(1200);
+                        else Thread.sleep(160L * index);
+                        if (!connected || hasChannel(requestId)) return;
+                        ByteArrayOutputStream payload = new ByteArrayOutputStream();
+                        writeU32(payload, requestId); writeU32(payload, 0);
+                        writeBytes(payload, hex(definition[2])); writeU32(payload, 0);
+                        sendMessage(hex("a026"), CORE_CHANNEL, payload.toByteArray(), nextRequest());
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        return;
+                    } catch (Exception e) {
+                        Log.w(TAG, "Channel request attempt " + (attempt + 1) + " failed for " + definition[0], e);
+                    }
+                }
+                if (connected && !hasChannel(requestId)) {
+                    lastError = requestId == 10
+                        ? "Xbox is connected, but the SystemInput channel did not open. Disconnect and retry; check Xbox remote-feature permissions."
+                        : "Xbox did not open the optional " + definition[0] + " channel.";
+                    notifyListeners("status", statusObject());
+                }
             }, "native-xbox-channel-" + i).start();
         }
     }
@@ -495,9 +511,14 @@ public class NativeXboxPlugin extends Plugin {
             int requestId = response.getInt(); byte[] channelId = new byte[8]; response.get(channelId); int result = response.getInt();
             if (result == 0) {
                 synchronized (channels) { channels.put(requestId, channelId); }
-                if (requestId == 10) { notifyListeners("status", statusObject()); }
+                if (requestId == 10) lastError = null;
+                notifyListeners("status", statusObject());
                 Log.i(TAG, "Opened SmartGlass channel " + requestId);
-            } else Log.w(TAG, "Xbox rejected channel " + requestId + " result=" + result);
+            } else {
+                lastError = "Xbox rejected " + channelName(requestId) + " channel (result " + result + ")";
+                notifyListeners("status", statusObject());
+                Log.w(TAG, "Xbox rejected channel " + requestId + " result=" + result);
+            }
         } else if (flag == 0xaf2b) {
             if (clear.length >= 4) textSessionId = ByteBuffer.wrap(clear).order(ByteOrder.BIG_ENDIAN).getInt();
             textVersion = 0;
@@ -614,10 +635,15 @@ public class NativeXboxPlugin extends Plugin {
         JSObject result = new JSObject(); result.put("connectionStatus", connected ? "connected" : "disconnected");
         JSObject console = new JSObject(); console.put("ip", xboxAddress == null ? "" : xboxAddress.getHostAddress()); console.put("name", xboxName);
         result.put("connectedConsole", connected ? console : JSONObject.NULL); result.put("inputReady", hasChannel(10));
+        result.put("lastError", lastError == null ? JSONObject.NULL : lastError);
         result.put("textSessionActive", textSessionActive); result.put("channelIds", channelStatus()); result.put("supportsNative", true);
         return result;
     }
     private boolean hasChannel(int id) { synchronized (channels) { return channels.containsKey(id); } }
+    private static String channelName(int id) {
+        for (String[] definition : CHANNELS) if (Integer.parseInt(definition[1]) == id) return definition[0];
+        return "unknown";
+    }
     private JSObject channelStatus() {
         JSObject result = new JSObject(); synchronized (channels) {
             for (String[] definition : CHANNELS) { int id = Integer.parseInt(definition[1]); byte[] value = channels.get(id); result.put(definition[0], value == null ? JSONObject.NULL : toHex(value)); }
@@ -635,7 +661,7 @@ public class NativeXboxPlugin extends Plugin {
             if (socket != null) { socket.close(); socket = null; }
             xboxAddress = null; aesKey = null; baseIv = null; hmacKey = null; publicKeyBytes = null;
             heldButtons = 0; transientButtons = 0; buttonReleaseTokens.clear(); leftX = leftY = rightX = rightY = leftTrigger = rightTrigger = 0;
-            requestNumber = 1; sequenceNumber = 0; participantId = 0; textSessionActive = false; textSessionId = textVersion = 0;
+            requestNumber = 1; sequenceNumber = 0; participantId = 0; textSessionActive = false; textSessionId = textVersion = 0; lastError = null;
             synchronized (channels) { channels.clear(); }
         }
         notifyListeners("status", statusObject());

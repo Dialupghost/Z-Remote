@@ -75,7 +75,7 @@ export default function ConnectionPanelNative({ status, consoles, onDiscover, on
               {isConnected ? (status.connectedConsole?.name || 'XBOX CONNECTED') : isConnecting ? 'CONNECTING...' : isDiscovering ? 'SCANNING...' : 'XBOX OFFLINE'}
             </p>
             <p className="text-[11px] text-white/40 font-mono">
-              {isConnected ? `${status.connectedConsole?.ip || '—'} • ${status.inputReady ? 'INPUT READY' : 'PREPARING...'}` : status.lastError || (mode === 'native' ? 'Tap Scan — phone must be on same WiFi as Xbox' : 'Not connected')}
+              {isConnected ? `${status.connectedConsole?.ip || '—'} • ${status.inputReady ? 'INPUT READY' : status.lastError || 'PREPARING...'}` : status.lastError || (mode === 'native' ? 'Tap Scan — phone must be on same WiFi as Xbox' : 'Not connected')}
             </p>
           </div>
         </div>
