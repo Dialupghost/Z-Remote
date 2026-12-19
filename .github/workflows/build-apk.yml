@@ -99,7 +99,11 @@ jobs:
 
       - name: Rename APK
         run: |
-          APK_PATH=$(find client/android -name "*.apk" -type f | head -n 1)
+          echo "Searching for APK..."
+          find . -name "*.apk" -type f | head -n 20 || true
+          ls -lh client/android/app/build/outputs/apk/debug/ 2>&1 || true
+          APK_PATH=$(find . -name "*.apk" -type f | head -n 1)
+          if [ -z "$APK_PATH" ]; then echo "No APK found!"; ls -R client/android/app/build 2>&1 | head -n 50; exit 1; fi
           echo "Found APK: $APK_PATH"
           cp "$APK_PATH" Z-Remote-debug.apk
           ls -lh Z-Remote-debug.apk
