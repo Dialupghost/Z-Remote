@@ -19,7 +19,7 @@ export default function Keyboard({ onText, onSubmit, onCancel, textSessionActive
 
   return (
     <div className="space-y-3">
-      <div className={`rounded-[16px] border p-3 transition ${textSessionActive ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-[#111] border-white/5'}`}>
+      <div className={`ui-card p-4 transition ${textSessionActive ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-[#111] border-white/[0.06]'}`}>
         <div className="flex items-center justify-between mb-2">
           <p className={`text-[11px] font-black tracking-[0.14em] ${textSessionActive ? 'text-emerald-400' : 'text-white/40'}`}>
             {textSessionActive ? '● TEXT FIELD ACTIVE — TYPE BELOW' : 'KEYBOARD — OPEN A TEXT FIELD ON XBOX FIRST'}
@@ -37,7 +37,7 @@ export default function Keyboard({ onText, onSubmit, onCancel, textSessionActive
               if (e.key === 'Escape') { onCancel?.(); setText('') }
             }}
             placeholder={textSessionActive ? 'Type here — updates live on TV' : 'Waiting for Xbox text field...'}
-            className="flex-1 h-12 px-4 rounded-[12px] bg-[#1a1a1a] border border-white/10 text-[15px] placeholder:text-white/25 focus:outline-none focus:border-xbox/50 transition"
+            className="flex-1 h-12 px-4 rounded-[12px] bg-white/[0.035] border border-white/[0.08] text-[15px] placeholder:text-white/25 focus:outline-none focus:border-xbox/50 transition"
           />
         </div>
 
@@ -48,7 +48,7 @@ export default function Keyboard({ onText, onSubmit, onCancel, textSessionActive
           <button onClick={() => { setText(''); onCancel?.() }} className="flex-1 h-11 rounded-[12px] bg-white/5 border border-white/10 font-bold text-sm active:bg-white/10 transition">
             Cancel
           </button>
-          <button onClick={() => { setText(''); handleChange('') }} className="px-4 h-11 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-sm font-bold">
+          <button onClick={() => { setText(''); handleChange('') }} className="px-4 h-11 rounded-[12px] bg-white/[0.045] border border-white/[0.08] text-sm font-bold">
             Clear
           </button>
         </div>
@@ -62,7 +62,7 @@ export default function Keyboard({ onText, onSubmit, onCancel, textSessionActive
         <p className="text-[11px] font-bold tracking-[0.14em] text-white/40 mb-2">QUICK PHRASES</p>
         <div className="flex flex-wrap gap-2">
           {['YouTube', 'Netflix', 'Spotify', 'Edge', 'Settings', 'Store', '  ', 'Search'].map(k => (
-            <button key={k} onClick={() => { hapticLight(); handleChange(k.trim()); }} className="px-3 py-1.5 rounded-full bg-[#1e1e1e] border border-white/10 text-xs font-semibold hover:bg-[#252525] transition">
+            <button key={k} onClick={() => { hapticLight(); handleChange(k.trim()); }} className="px-3 py-1.5 rounded-full bg-white/[0.045] border border-white/[0.08] text-xs font-semibold hover:bg-[#252525] transition">
               {k}
             </button>
           ))}

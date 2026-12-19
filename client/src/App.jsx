@@ -10,7 +10,6 @@ import ConnectionPanelNative from './components/ConnectionPanelNative'
 import MediaControls from './components/MediaControls'
 import Keyboard from './components/Keyboard'
 import { hapticLight, hapticMedium } from './hooks/useHaptics'
-import { Capacitor } from '@capacitor/core'
 
 export default function App() {
   const ws = useXbox()
@@ -64,44 +63,44 @@ export default function App() {
   const isConnected = status.connectionStatus === 'connected'
 
   return (
-    <div className="min-h-[100dvh] w-full max-w-[520px] mx-auto flex flex-col bg-[#0a0a0a] relative">
+    <div className="app-shell min-h-[100dvh] w-full max-w-[560px] mx-auto flex flex-col relative">
       {/* Offline banner */}
       {isOffline && (
         <div className="sticky top-0 z-30 bg-red-600 text-white text-xs font-bold text-center py-1.5">Offline — check WiFi (must be same as Xbox)</div>
       )}
 
       {/* Header */}
-      <header className="sticky top-0 z-20 backdrop-blur-xl bg-[#0a0a0a]/90 border-b border-white/5">
-        <div className="flex items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-[11px] bg-gradient-to-br from-xbox to-xbox-dark flex items-center justify-center shadow-[0_4px_12px_rgba(16,124,16,0.35)]">
-              <span className="text-[16px] font-black tracking-tight text-white">Z</span>
+      <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#090b0a]/85 backdrop-blur-2xl">
+        <div className="flex items-center justify-between px-4 pt-3 pb-2.5">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] border border-emerald-300/15 bg-gradient-to-br from-[#19a329] to-[#0b5a15] shadow-[0_8px_24px_rgba(16,124,16,0.24)]">
+              <span className="text-[19px] font-black tracking-tight text-white">Z</span>
             </div>
-            <div>
-              <h1 className="text-[15px] font-extrabold tracking-tight leading-none flex items-center gap-1.5">
-                Z-Remote <span className="text-[10px] font-black tracking-[0.16em] px-1.5 py-0.5 rounded-full bg-xbox text-white">XBOX ONE</span>
+            <div className="min-w-0">
+              <h1 className="flex items-center gap-2 text-[17px] font-bold tracking-tight leading-none">
+                Z-Remote <span className="rounded-md border border-white/[0.08] bg-white/[0.04] px-1.5 py-1 text-[8px] font-bold tracking-[0.15em] text-white/45">XBOX</span>
               </h1>
-              <p className="text-[11px] text-white/40 font-medium flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full ${wsConnected || isNative ? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.6)]' : 'bg-red-500'}`} />
-                {isNative && supportsNative ? `Direct ${mode === 'native' ? '• UDP' : '• Server'}` : wsConnected ? `WiFi • ${latency ? `${latency}ms` : '—'}` : 'Offline'} • {isConnected ? (status.inputReady ? 'Ready' : 'Linking…') : 'Idle'}
+              <p className="mt-1.5 flex items-center gap-1.5 truncate text-[10px] font-medium tracking-wide text-white/40">
+                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${isConnected ? status.inputReady ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.65)]' : 'bg-amber-400 animate-pulse' : wsConnected ? 'bg-emerald-400' : 'bg-white/25'}`} />
+                {isNative && supportsNative ? `${mode === 'native' ? 'DIRECT LINK' : 'SERVER LINK'}${isConnected ? (status.inputReady ? '  ·  READY' : '  ·  LINKING') : ''}` : wsConnected ? `WI-FI  ·  ${latency ? `${latency} ms` : 'CONNECTED'}` : 'NOT CONNECTED'}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <button onClick={() => quickAction('nexus')} className="w-9 h-9 rounded-[11px] bg-[#1a1a1a] border border-white/10 flex items-center justify-center active:scale-95 transition" title="Xbox button">
-              <span className="text-[13px] font-black">◉</span>
+          <div className="ml-3 flex shrink-0 items-center gap-2">
+            <button onClick={() => quickAction('nexus')} className="ui-icon-button h-10 w-10" title="Xbox button" aria-label="Xbox button">
+              <span className="text-[15px] font-black">X</span>
             </button>
             <button onClick={() => setShowConnect(v => !v)}
-              className={`h-9 px-3.5 rounded-[11px] text-xs font-bold border transition active:scale-95 flex items-center gap-1.5 ${isConnected ? 'bg-emerald-500/15 border-emerald-500/20 text-emerald-400' : 'bg-white text-black border-white'}`}>
-              <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-500' : 'bg-black/40'}`} />
-              {isConnected ? 'Connected' : 'Connect'}
+              className={`flex h-10 items-center gap-2 rounded-[13px] border px-3 text-[11px] font-bold transition active:scale-95 ${isConnected ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300' : 'border-white/[0.1] bg-white/[0.06] text-white/85 hover:bg-white/[0.1]'}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${isConnected ? 'bg-emerald-400' : 'bg-white/35'}`} />
+              {isConnected ? 'Live' : 'Connect'}
             </button>
           </div>
         </div>
 
         {/* Quick bar - always visible */}
-        <div className="px-3 pb-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+        <div className="px-4 pb-3">
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
             {[
               { id: 'guide', label: 'Guide', btn: 'nexus', icon: '⌘' },
               { id: 'home', label: 'Home', btn: 'nexus', icon: '⌂' },
@@ -112,21 +111,24 @@ export default function App() {
               { id: 'back', label: 'Back', btn: 'b', icon: '↩' },
             ].map(q => (
               <button key={q.id} onClick={() => quickAction(q.btn)}
-                className="shrink-0 h-8 px-3 rounded-full bg-[#1a1a1a] border border-white/10 text-xs font-semibold flex items-center gap-1 active:bg-[#252525] active:scale-[0.98] transition">
+                className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.035] px-3.5 text-[11px] font-semibold text-white/75 transition hover:bg-white/[0.07] active:scale-[0.97] active:bg-emerald-500/15">
                 <span className="text-[11px] opacity-60">{q.icon}</span> {q.label}
               </button>
             ))}
             <button onClick={() => { hapticLight(); powerOff() }}
-              className="shrink-0 h-8 px-3 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-bold text-red-400 flex items-center gap-1 active:scale-95 transition">⏻ Power</button>
+              className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-red-400/15 bg-red-400/[0.07] px-3.5 text-[11px] font-semibold text-red-300 transition hover:bg-red-400/[0.12] active:scale-95">⏻ Power</button>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 px-3 py-3 pb-6 space-y-3">
+      <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-4 px-4 pb-28 pt-4">
         {showTips && (
-          <div className="rounded-[14px] bg-white text-black p-3 flex items-start justify-between gap-3">
-            <p className="text-xs font-medium leading-relaxed">🔒 Xbox will show a prompt or nothing happens until you allow connection: <b>Settings → Devices & connections → Remote features → Allow from any device = ON</b></p>
-            <button onClick={() => { localStorage.setItem('zremote_has_seen_tips','1'); setShowTips(false) }} className="shrink-0 w-7 h-7 rounded-full bg-black/10 flex items-center justify-center">✕</button>
+          <div className="flex items-start justify-between gap-3 rounded-[18px] border border-amber-300/15 bg-amber-300/[0.07] p-3.5">
+            <div className="flex gap-2.5">
+              <span className="mt-0.5 text-amber-300">ⓘ</span>
+              <p className="text-[11px] leading-relaxed text-amber-100/75">Allow connections on Xbox: <b className="text-amber-100">Settings → Devices & connections → Remote features → Allow from any device</b>.</p>
+            </div>
+            <button onClick={() => { localStorage.setItem('zremote_has_seen_tips','1'); setShowTips(false) }} aria-label="Dismiss setup tip" className="ui-icon-button h-7 w-7 shrink-0 rounded-full text-xs">✕</button>
           </div>
         )}
 
@@ -146,69 +148,65 @@ export default function App() {
         )}
 
         {!isConnected && !showConnect && (
-          <div className="rounded-[16px] bg-white/5 border border-white/10 p-3 flex items-center justify-between">
+          <div className="ui-card-muted flex items-center justify-between p-3">
             <p className="text-sm font-semibold">Connect your Xbox to start browsing</p>
             <button onClick={() => setShowConnect(true)} className="h-8 px-3 rounded-full bg-white text-black text-xs font-bold">Open</button>
           </div>
         )}
 
-        {/* Tab switcher */}
-        <div className="flex p-1 rounded-[14px] bg-[#111] border border-white/5">
+        {/* Primary control modes */}
+        <div className="grid grid-cols-4 gap-1 rounded-[18px] border border-white/[0.06] bg-[#101311]/90 p-1.5 shadow-inner shadow-black/20">
           {[
-            { id: 'pad', label: 'Pad', sub: 'D-Pad + A/B/X/Y' },
-            { id: 'sticks', label: 'Sticks', sub: 'Analog • Touch' },
-            { id: 'media', label: 'Media', sub: 'Play & TV' },
-            { id: 'type', label: 'Type', sub: 'Keyboard' },
+            { id: 'pad', label: 'Controller', icon: '⌘' },
+            { id: 'sticks', label: 'Touch', icon: '◎' },
+            { id: 'media', label: 'Media', icon: '▶' },
+            { id: 'type', label: 'Keyboard', icon: '⌨' },
           ].map(t => (
             <button key={t.id} onClick={() => { hapticLight(); setTab(t.id) }}
-              className={`flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 rounded-[11px] transition ${tab === t.id ? 'bg-white text-black shadow' : 'text-white/50 hover:text-white/80'}`}>
-              <span className="text-[11px] font-black tracking-[0.1em]">{t.label}</span>
-              <span className={`text-[10px] font-medium ${tab === t.id ? 'text-black/60' : 'text-white/30'}`}>{t.sub}</span>
+              aria-pressed={tab === t.id}
+              className={`flex min-h-[58px] flex-col items-center justify-center gap-1 rounded-[13px] transition duration-150 ${tab === t.id ? 'bg-[#1b241d] text-emerald-300 shadow-[0_4px_14px_rgba(0,0,0,0.25)] ring-1 ring-emerald-400/15' : 'text-white/40 hover:bg-white/[0.035] hover:text-white/75'}`}>
+              <span className="text-[15px] leading-none">{t.icon}</span>
+              <span className="text-[10px] font-semibold tracking-wide">{t.label}</span>
             </button>
           ))}
         </div>
 
         {isConnected && !status.inputReady && (
-          <div className="rounded-[14px] bg-amber-500/10 border border-amber-500/15 px-3 py-2.5 flex items-center gap-2">
-            <span className="w-5 h-5 rounded-full bg-amber-500 flex items-center justify-center text-[11px] animate-pulse">…</span>
-            <p className="text-xs font-semibold text-amber-200">{status.lastError || 'Opening the Xbox input channel…'}</p>
+          <div className="flex items-center gap-2.5 rounded-[17px] border border-amber-400/15 bg-amber-400/[0.07] px-3.5 py-3">
+            <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-amber-200/20 border-t-amber-300" />
+            <p className="text-[11px] font-medium leading-relaxed text-amber-100/80">{status.lastError || 'Opening the Xbox input channel…'}</p>
           </div>
         )}
 
         {tab === 'pad' && (
-          <div className="space-y-3 animate-[fadeIn_0.2s_ease]">
+          <div className="space-y-4 animate-[fadeIn_0.2s_ease]">
             <div className="flex gap-2">
               <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; hold('left', true) }} onPointerUp={() => hold('left', false)} onPointerCancel={() => hold('left', false)} onLostPointerCapture={() => hold('left', false)}
-                className={`flex-1 h-11 rounded-[12px] border font-black text-xs tracking-[0.12em] transition active:scale-[0.98] ${held.left ? 'bg-xbox border-xbox text-white' : 'bg-[#1e1e1e] border-white/10 text-white/70'}`}>LB</button>
+                className={`flex-1 h-11 rounded-[14px] border text-[11px] font-bold tracking-[0.14em] transition active:scale-[0.98] ${held.left ? 'border-emerald-300/25 bg-emerald-500/20 text-emerald-200' : 'border-white/[0.08] bg-white/[0.035] text-white/65'}`}>LB</button>
               <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; hold('right', true) }} onPointerUp={() => hold('right', false)} onPointerCancel={() => hold('right', false)} onLostPointerCapture={() => hold('right', false)}
-                className={`flex-1 h-11 rounded-[12px] border font-black text-xs tracking-[0.12em] transition active:scale-[0.98] ${held.right ? 'bg-xbox border-xbox text-white' : 'bg-[#1e1e1e] border-white/10 text-white/70'}`}>RB</button>
+                className={`flex-1 h-11 rounded-[14px] border text-[11px] font-bold tracking-[0.14em] transition active:scale-[0.98] ${held.right ? 'border-emerald-300/25 bg-emerald-500/20 text-emerald-200' : 'border-white/[0.08] bg-white/[0.035] text-white/65'}`}>RB</button>
             </div>
-            <div className="rounded-[20px] bg-[#111] border border-white/5 p-4">
-              <div className="flex items-center justify-between gap-3">
+            <div className="ui-card p-4">
+              <div className="mb-3 flex items-center justify-center gap-2.5">
+                <button onClick={() => press('view')} aria-label="View" className="ui-icon-button h-11 min-w-[54px] px-3 text-[9px] font-bold tracking-[0.14em]">VIEW</button>
+                <button onClick={() => press('nexus')} aria-label="Xbox guide" className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-[#f8fff8] to-[#a8b3a9] text-[16px] font-black text-[#0c160d] shadow-[0_5px_18px_rgba(255,255,255,0.12)] transition active:scale-95">X</button>
+                <button onClick={() => press('menu')} aria-label="Menu" className="ui-icon-button h-11 min-w-[54px] px-3 text-[9px] font-bold tracking-[0.14em]">MENU</button>
+              </div>
+              <div className="flex items-center justify-between gap-2">
                 <DPad onPress={press} onHold={hold} />
-                <div className="flex flex-col items-center gap-2">
-                  <div className="flex gap-2">
-                    <button onClick={() => press('view')} className="w-10 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 flex items-center justify-center active:bg-[#252525] transition"><span className="text-[10px] font-black tracking-widest">VIEW</span></button>
-                    <button onClick={() => press('nexus')} className="w-12 h-12 rounded-full bg-gradient-to-br from-white to-[#e5e5e5] text-black flex items-center justify-center shadow-[0_4px_12px_rgba(255,255,255,0.25)] active:scale-95 transition border border-black/10"><span className="text-[16px] font-black">X</span></button>
-                    <button onClick={() => press('menu')} className="w-10 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 flex items-center justify-center active:bg-[#252525] transition"><span className="text-[10px] font-black tracking-widest">MENU</span></button>
-                  </div>
-                  <div className="text-center">
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-white/30">XBOX ONE</p>
-                    <p className="text-[10px] text-white/20">Hold D-Pad • LB/RB bumpers</p>
-                  </div>
-                </div>
                 <FaceButtons onPress={press} />
               </div>
-              <div className="flex gap-2 mt-3">
-                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ leftTrigger: 1 }) }} onPointerUp={() => throttledSticks({ leftTrigger: 0 })} onPointerCancel={() => throttledSticks({ leftTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ leftTrigger: 0 })} className="flex-1 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525] transition">LT — pull</button>
-                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ rightTrigger: 1 }) }} onPointerUp={() => throttledSticks({ rightTrigger: 0 })} onPointerCancel={() => throttledSticks({ rightTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ rightTrigger: 0 })} className="flex-1 h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525] transition">RT — pull</button>
+              <p className="mt-3 text-center text-[9px] font-medium tracking-[0.12em] text-white/30">HOLD DIRECTIONS TO REPEAT <span className="mx-1 text-white/15">•</span> A TO SELECT</p>
+              <div className="mt-3 flex gap-2">
+                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ leftTrigger: 1 }) }} onPointerUp={() => throttledSticks({ leftTrigger: 0 })} onPointerCancel={() => throttledSticks({ leftTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ leftTrigger: 0 })} className="flex-1 h-11 rounded-[14px] border border-white/[0.08] bg-white/[0.035] text-[11px] font-semibold tracking-wide text-white/65 transition active:border-emerald-400/20 active:bg-emerald-400/[0.08]">LT — pull</button>
+                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ rightTrigger: 1 }) }} onPointerUp={() => throttledSticks({ rightTrigger: 0 })} onPointerCancel={() => throttledSticks({ rightTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ rightTrigger: 0 })} className="flex-1 h-11 rounded-[14px] border border-white/[0.08] bg-white/[0.035] text-[11px] font-semibold tracking-wide text-white/65 transition active:border-emerald-400/20 active:bg-emerald-400/[0.08]">RT — pull</button>
               </div>
             </div>
-            <div className="rounded-[16px] bg-[#101010] border border-white/5 p-3">
+            <div className="ui-card-muted p-3">
               <p className="text-[11px] font-black tracking-[0.14em] text-white/40">BROWSING TIPS</p>
               <div className="grid grid-cols-2 gap-2 mt-2 text-xs">
-                <div className="rounded-[12px] bg-[#1a1a1a] p-2.5 border border-white/5"><p className="font-bold">Edge / Apps</p><p className="text-white/40 leading-relaxed mt-1">D-Pad to move, <b className="text-white/70">A</b> select, <b className="text-white/70">B</b> back. Sticks for smooth scroll.</p></div>
-                <div className="rounded-[12px] bg-[#1a1a1a] p-2.5 border border-white/5"><p className="font-bold">Dashboard</p><p className="text-white/40 leading-relaxed mt-1"><b className="text-white/70">Hold D-Pad</b> repeats. <b className="text-white/70">View/Menu</b> for options.</p></div>
+                <div className="rounded-[14px] border border-white/[0.06] bg-white/[0.025] p-3"><p className="font-bold">Edge / Apps</p><p className="text-white/40 leading-relaxed mt-1">D-Pad to move, <b className="text-white/70">A</b> select, <b className="text-white/70">B</b> back. Sticks for smooth scroll.</p></div>
+                <div className="rounded-[14px] border border-white/[0.06] bg-white/[0.025] p-3"><p className="font-bold">Dashboard</p><p className="text-white/40 leading-relaxed mt-1"><b className="text-white/70">Hold D-Pad</b> repeats. <b className="text-white/70">View/Menu</b> for options.</p></div>
               </div>
             </div>
           </div>
@@ -216,19 +214,19 @@ export default function App() {
 
         {tab === 'sticks' && (
           <div className="space-y-3">
-            <div className="rounded-[20px] bg-[#111] border border-white/5 p-4">
+            <div className="ui-card p-4">
               <div className="flex justify-between gap-2">
                 <Joystick label="L" size={132} color="#107C10" onMove={({ x, y }) => handleStick('left', { x, y })} onEnd={() => handleStick('left', { x: 0, y: 0 })} />
                 <Joystick label="R" size={132} color="#0078D7" onMove={({ x, y }) => handleStick('right', { x, y })} onEnd={() => handleStick('right', { x: 0, y: 0 })} />
               </div>
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ leftTrigger: 1 }) }} onPointerUp={() => throttledSticks({ leftTrigger: 0 })} onPointerCancel={() => throttledSticks({ leftTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ leftTrigger: 0 })} className="h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525]">LT Hold</button>
-                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ rightTrigger: 1 }) }} onPointerUp={() => throttledSticks({ rightTrigger: 0 })} onPointerCancel={() => throttledSticks({ rightTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ rightTrigger: 0 })} className="h-10 rounded-[12px] bg-[#1e1e1e] border border-white/10 text-xs font-bold active:bg-[#252525]">RT Hold</button>
+                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ leftTrigger: 1 }) }} onPointerUp={() => throttledSticks({ leftTrigger: 0 })} onPointerCancel={() => throttledSticks({ leftTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ leftTrigger: 0 })} className="h-11 rounded-[14px] border border-white/[0.08] bg-white/[0.035] text-[11px] font-semibold tracking-wide text-white/65 transition active:border-emerald-400/20 active:bg-emerald-400/[0.08]">LT Hold</button>
+                <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ rightTrigger: 1 }) }} onPointerUp={() => throttledSticks({ rightTrigger: 0 })} onPointerCancel={() => throttledSticks({ rightTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ rightTrigger: 0 })} className="h-11 rounded-[14px] border border-white/[0.08] bg-white/[0.035] text-[11px] font-semibold tracking-wide text-white/65 transition active:border-emerald-400/20 active:bg-emerald-400/[0.08]">RT Hold</button>
               </div>
               <p className="text-[11px] text-white/25 text-center mt-2">Left = scroll • Right = secondary — 60fps, keep phone awake</p>
             </div>
             <Touchpad onSwipe={press} onTap={() => press('a')} onHold={(h) => hold('menu', h)} />
-            <div className="rounded-[14px] bg-blue-500/10 border border-blue-500/15 p-3 flex gap-3">
+            <div className="rounded-[18px] border border-sky-400/10 bg-sky-400/[0.055] p-3.5 flex gap-3">
               <div className="w-8 h-8 rounded-[10px] bg-blue-500/20 flex items-center justify-center shrink-0">💡</div>
               <p className="text-xs text-blue-200/80 leading-relaxed"><b className="text-blue-200">Smooth:</b> Drag slowly for pixel-precise Edge/YouTube. Haptics + 32ms throttle keeps Xbox happy.</p>
             </div>
@@ -237,12 +235,12 @@ export default function App() {
 
         {tab === 'media' && (
           <div className="space-y-3">
-            <div className="rounded-[20px] bg-[#111] border border-white/5 p-4"><MediaControls onMedia={sendMedia} onIr={sendIr} /></div>
-            <div className="rounded-[16px] bg-[#101010] border border-white/5 p-3">
+            <div className="ui-card p-4"><MediaControls onMedia={sendMedia} onIr={sendIr} /></div>
+            <div className="ui-card-muted p-3">
               <p className="text-[11px] font-black tracking-[0.14em] text-white/40">QUICK ACTIONS</p>
               <div className="grid grid-cols-2 gap-2 mt-2">
                 {[['Guide','nexus'],['Home','a'],['Search','view'],['Parties','menu']].map(([label, btn]) => (
-                  <button key={label} onClick={() => press(btn)} className="h-11 rounded-[12px] bg-[#1a1a1a] border border-white/5 text-sm font-semibold active:bg-[#222] transition">{label}</button>
+                  <button key={label} onClick={() => press(btn)} className="h-11 rounded-[14px] border border-white/[0.07] bg-white/[0.035] text-sm font-semibold text-white/75 transition hover:bg-white/[0.07] active:scale-[0.98]">{label}</button>
                 ))}
               </div>
             </div>
@@ -251,16 +249,18 @@ export default function App() {
 
         {tab === 'type' && (<Keyboard onText={sendText} onSubmit={submitText} onCancel={cancelText} textSessionActive={status.textSessionActive} />)}
 
-        <div className="rounded-[16px] bg-[#0f0f0f] border border-white/5 p-3">
-          <p className="text-[11px] font-black tracking-[0.14em] text-white/30">SETUP CHECKLIST</p>
-          <ul className="text-xs text-white/40 mt-2 space-y-1.5 leading-relaxed">
+        <details className="ui-card-muted p-3.5">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] font-semibold text-white/55">
+            <span>Setup & connection tips</span><span className="text-white/30">⌄</span>
+          </summary>
+          <ul className="mt-3 space-y-2 text-[11px] leading-relaxed text-white/45">
             <li className="flex gap-2"><span className="text-emerald-400">✓</span> Phone & Xbox on <b className="text-white/60">same Wi-Fi</b> (not guest)</li>
             <li className="flex gap-2"><span className="text-emerald-400">✓</span> Xbox: <b className="text-white/60">Settings → Devices & connections → Remote features → Enable ON</b></li>
             <li className="flex gap-2"><span className="text-emerald-400">✓</span> Xbox: <b className="text-white/60">Xbox app preferences → Allow from any device</b></li>
             {isNative && <li className="flex gap-2"><span className="text-blue-400">✓</span> Keep phone awake for reliable Direct-mode control — no PC needed</li>}
             {!isNative && <li className="flex gap-2"><span className="text-white/20">•</span> Web/PWA: keep Node server running on PC/Pi on the same network, or use Direct mode on Android</li>}
           </ul>
-        </div>
+        </details>
 
         <div className="text-center pt-2 pb-1">
           <p className="text-[11px] text-white/20">Z-Remote v1.1 • Direct + Server • <a href="https://github.com/Dialupghost/Z-Remote" className="underline">GitHub</a></p>
@@ -268,16 +268,18 @@ export default function App() {
         </div>
       </main>
 
-      <div className="sticky bottom-0 bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-white/5 px-3 py-2.5 flex items-center justify-between safe-bottom">
-        <div className="flex items-center gap-2">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.07] bg-[#090b0a]/88 backdrop-blur-2xl">
+        <div className="safe-bottom mx-auto flex w-full max-w-[560px] items-center justify-between gap-3 px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
           <div className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]' : 'bg-white/20'}`} />
           <span className="text-xs font-semibold text-white/70">{isConnected ? (status.connectedConsole?.name || status.connectedConsole?.ip || 'Xbox') : 'Not connected'}</span>
           <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/30 font-mono">{status.activeApp ? 'APP' : isConnected ? 'DASH' : '—'}</span>
           {isNative && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-xbox/20 border border-xbox/30 text-xbox font-bold">{mode.toUpperCase()}</span>}
         </div>
-        <div className="flex gap-1.5">
-          <button onClick={() => press('a')} className="w-9 h-9 rounded-full bg-xbox text-white font-black text-sm active:scale-95 transition shadow-[0_2px_8px_rgba(16,124,16,0.4)]">A</button>
-          <button onClick={() => press('b')} className="w-9 h-9 rounded-full bg-[#D83B01] text-white font-black text-sm active:scale-95 transition">B</button>
+        <div className="flex shrink-0 gap-2">
+          <button onClick={() => press('b')} aria-label="Back" className="h-10 min-w-10 rounded-full border border-white/[0.08] bg-white/[0.055] px-3 text-[11px] font-bold text-white/80 transition active:scale-95">B</button>
+          <button onClick={() => press('a')} aria-label="Select" className="h-10 min-w-10 rounded-full border border-emerald-300/20 bg-gradient-to-br from-emerald-500 to-emerald-700 px-3 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(16,124,16,0.2)] transition active:scale-95">A</button>
+        </div>
         </div>
       </div>
 

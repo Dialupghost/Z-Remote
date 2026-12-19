@@ -45,7 +45,7 @@ export default function DPad({ onPress, onHold }) {
       onLostPointerCapture={() => endHold(dir)}
       onPointerCancel={() => endHold(dir)}
       onContextMenu={(e) => e.preventDefault()}
-      className={`relative flex items-center justify-center bg-[#1e1e1e] active:bg-[#2a2a2a] border border-white/10 active:border-xbox/40 text-white transition select-none touch-none ${className}`}
+      className={`relative flex items-center justify-center bg-gradient-to-br from-[#202722] to-[#131714] active:from-[#26372a] active:to-[#17251a] border border-white/[0.08] active:border-emerald-400/30 text-white/85 transition select-none touch-none ${className}`}
       aria-label={dir}
     >
       <span className="text-[18px] leading-none drop-shadow">{icon}</span>
@@ -53,7 +53,7 @@ export default function DPad({ onPress, onHold }) {
   )
 
   return (
-    <div className="relative w-[168px] h-[168px] shrink-0">
+    <div className="relative aspect-square w-[min(38vw,168px)] shrink-0">
       {/* cross shape with center */}
       <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-[2px]">
         <div className="bg-transparent" />
@@ -74,22 +74,22 @@ export default function DPad({ onPress, onHold }) {
       {/* diagonal hit areas (invisible) */}
       <button
         onClick={() => { hapticLight(); onPress?.('up'); onPress?.('left') }}
-        className="absolute top-1 left-1 w-[46px] h-[46px] rounded-tl-[18px]"
+        className="absolute top-1 left-1 w-[32%] h-[32%] rounded-tl-[18px]"
         aria-label="up-left"
       />
       <button
         onClick={() => { hapticLight(); onPress?.('up'); onPress?.('right') }}
-        className="absolute top-1 right-1 w-[46px] h-[46px] rounded-tr-[18px]"
+        className="absolute top-1 right-1 w-[32%] h-[32%] rounded-tr-[18px]"
         aria-label="up-right"
       />
       <button
         onClick={() => { hapticLight(); onPress?.('down'); onPress?.('left') }}
-        className="absolute bottom-1 left-1 w-[46px] h-[46px] rounded-bl-[18px]"
+        className="absolute bottom-1 left-1 w-[32%] h-[32%] rounded-bl-[18px]"
         aria-label="down-left"
       />
       <button
         onClick={() => { hapticLight(); onPress?.('down'); onPress?.('right') }}
-        className="absolute bottom-1 right-1 w-[46px] h-[46px] rounded-br-[18px]"
+        className="absolute bottom-1 right-1 w-[32%] h-[32%] rounded-br-[18px]"
         aria-label="down-right"
       />
     </div>
