@@ -108,11 +108,21 @@ jobs:
 
       - name: Rename APK
         run: |
-          echo "Searching for APK..."
-          find . -name "*.apk" -type f | head -n 20 || true
+          echo "=== Searching for APK (all locations) ==="
+          find . -type f -name "*.apk" 2>&1 | tee /tmp/apk-find.log || true
+          find . -type f -name "*.aab" 2>&1 | head -n 20 || true
+          echo "=== ls android/app/build ==="
+          ls -lhR client/android/app/build 2>&1 | head -n 200 || echo "no app/build"
+          ls -lh client/android/app/build/outputs/ 2>&1 || true
+          ls -lh client/android/app/build/outputs/apk/ 2>&1 || true
           ls -lh client/android/app/build/outputs/apk/debug/ 2>&1 || true
-          APK_PATH=$(find . -name "*.apk" -type f | head -n 1)
-          if [ -z "$APK_PATH" ]; then echo "No APK found! Listing..."; find . -type f -name "*.apk" 2>&1; ls -lhR client/android 2>&1 | head -n 100; exit 1; fi
+          APK_PATH=$(find . -type f -name "*.apk" | head -n 1)
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK found! But build succeeded — check if gradle produced AAB instead"
+            find client -type f | head -n 100
+            cat client/android/gradle.log 2>&1 | grep -i -E "apk|assemble|FAILED|error" | head -n 100 || true
+            exit 1
+          fi
           echo "Found APK: $APK_PATH"
           cp "$APK_PATH" Z-Remote-debug.apk
           ls -lh Z-Remote-debug.apk
