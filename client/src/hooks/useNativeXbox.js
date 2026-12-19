@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { Preferences } from '@capacitor/preferences'
-import { KeepAwake } from '@capacitor-community/keep-awake'
 import { Haptics, ImpactStyle } from '@capacitor/haptics'
 
 const isNative = Capacitor.isNativePlatform()
@@ -29,8 +28,8 @@ export function useNativeXbox(wsHook) {
       Preferences.get({ key: 'server_url' }).then(({ value }) => {
         if (value) setServerUrl(value)
       })
-      KeepAwake.keepAwake().catch(() => {})
-      return () => { KeepAwake.allowSleep().catch(() => {}) }
+      // keepAwake disabled for CI stability — uses native wake-lock via manifest
+      return () => {}
     }
   }, [])
 
