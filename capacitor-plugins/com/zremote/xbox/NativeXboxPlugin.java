@@ -491,9 +491,11 @@ public class NativeXboxPlugin extends Plugin {
     }
 
     private void handleMessage(byte[] packet) throws Exception {
-        if (packet.length < 56) return;
+        // A SmartGlass message header is 26 bytes: type (2), payload length (2),
+        // sequence (4), target (4), source (4), flags (2), and channel (8).
+        if (packet.length < 74) return; // header + one AES block + HMAC-SHA256
         ByteBuffer in = ByteBuffer.wrap(packet).order(ByteOrder.BIG_ENDIAN);
-        in.position(4); int payloadLen = u16(in); long seq = u32(in); int target = in.getInt(); in.getInt();
+        in.position(2); int payloadLen = u16(in); long seq = u32(in); int target = in.getInt(); in.getInt();
         if (target != participantId) return;
         byte[] flags = new byte[2]; in.get(flags); byte[] channel = new byte[8]; in.get(channel);
         sequenceNumber = Math.max(sequenceNumber, seq);
@@ -502,7 +504,7 @@ public class NativeXboxPlugin extends Plugin {
         byte[] got = Arrays.copyOfRange(packet, packet.length - 32, packet.length);
         if (!MessageDigest.isEqual(expected, got)) { Log.w(TAG, "Ignoring SmartGlass packet with invalid HMAC"); return; }
         byte[] nonce = aesEncrypt(Arrays.copyOfRange(packet, 0, 16), baseIv, new byte[16]);
-        byte[] encrypted = Arrays.copyOfRange(packet, 24, packet.length - 32);
+        byte[] encrypted = Arrays.copyOfRange(packet, 26, packet.length - 32);
         byte[] clear = unpad16(aesDecrypt(encrypted, aesKey, nonce));
         int flag = ((flags[0] & 0xff) << 8) | (flags[1] & 0xff);
         if ((flags[0] & 0x20) != 0) sendAck(seq);
