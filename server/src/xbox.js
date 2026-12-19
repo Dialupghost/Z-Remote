@@ -20,11 +20,11 @@ const BUTTON_MASKS = {
   nexus: 2,
   view: 4,
   menu: 8,
-  // Extended for shoulder buttons if Xbox supports via gamepad bits
-  lb: 0x100, // placeholder - actually may be different bits, but we use separate channel
-  rb: 0x200,
-  ls: 0x400,
-  rs: 0x800,
+  // Extended SmartGlass gamepad bits (kept clear of the D-pad mask range)
+  lb: 0x1000,
+  rb: 0x2000,
+  ls: 0x4000,
+  rs: 0x8000,
 };
 
 // Analog state held for continuous stick updates

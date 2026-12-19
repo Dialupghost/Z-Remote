@@ -1,13 +1,16 @@
-# NativeXbox Plugin (Standalone Direct Mode)
+# NativeXbox Capacitor plugin (Android Direct mode)
 
-This plugin gives the APK **direct phone → Xbox UDP** capability without a PC server.
+The Android plugin implements direct SmartGlass over UDP port 5050 without a Node server:
 
-- **discover()** — UDP broadcast 255.255.255.255:5050 discovery_request
-- **connect(ip)** — anonymous SmartGlass handshake (Allow any device)
-- **sendButton / sendSticks / sendMedia** — gamepad packets
+- SmartGlass discovery (`DD00`/`DD01`) by broadcast, subnet probes, or a specified IP.
+- Anonymous Xbox connection handshake using the console discovery certificate, P-256 ECDH, the SmartGlass salt derivation, AES-128-CBC, and HMAC-SHA256.
+- Encrypted core messages, channel negotiation for SystemInput, SystemMedia, and SystemText, and acknowledgements.
+- Gamepad buttons/held buttons, analog sticks and triggers, media commands, system text input/submit/cancel, disconnect, and power-off.
 
-Reliability: multicast lock, heartbeat, auto-reconnect, crypto via JS bridge fallback to hybrid WebSocket.
+## How Android builds include it
 
-If native crypto handshake fails (Xbox blocks anonymous, old firmware), the JS layer automatically falls back to hybrid server mode (Node server on same WiFi).
+`client/scripts/install-native-plugin.sh` copies this source into the generated Android app, registers it from `MainActivity`, and adds the Wi-Fi/network permissions. Both APK workflows run that script after `npx cap add android` and before `npx cap sync android`. When adding a new build workflow, preserve that order.
 
-To finish native crypto: port `server/src/sgcrypto.js` + `packets.js` to Java (ECDH P-384, AES-128-CBC, HMAC-SHA256). Until then, discovery is native, control is гибрид — still standalone-capable for discovery + future-proof.
+Direct connection requires the phone and Xbox to share a non-isolated Wi-Fi network. Enable Xbox remote features and permit connections from any device. Xbox policies or firmware that disallow anonymous SmartGlass connections will reject the handshake; the plugin reports the returned reason and does not silently route Direct mode through a server.
+
+TV infrared controls are not part of the SmartGlass Wi-Fi protocol and are not implemented by this plugin. They remain available only if a configured server provides them.
