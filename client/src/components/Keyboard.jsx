@@ -61,7 +61,7 @@ export default function Keyboard({ onText, onSubmit, onCancel, textSessionActive
       <div className="rounded-[16px] bg-[#111] border border-white/5 p-3">
         <p className="text-[11px] font-bold tracking-[0.14em] text-white/40 mb-2">QUICK PHRASES</p>
         <div className="flex flex-wrap gap-2">
-          {['YouTube', 'Netflix', 'Spotify', 'Edge', 'Settings', 'Store', '  ', 'Search'].map(k => (
+          {['YouTube', 'Netflix', 'Spotify', 'Edge', 'Settings', 'Store', 'Search'].map(k => (
             <button key={k} onClick={() => { hapticLight(); handleChange(k.trim()); }} className="px-3 py-1.5 rounded-full bg-white/[0.045] border border-white/[0.08] text-xs font-semibold hover:bg-[#252525] transition">
               {k}
             </button>

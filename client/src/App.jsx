@@ -9,7 +9,7 @@ import Touchpad from './components/Touchpad'
 import ConnectionPanelNative from './components/ConnectionPanelNative'
 import MediaControls from './components/MediaControls'
 import Keyboard from './components/Keyboard'
-import { hapticLight, hapticMedium } from './hooks/useHaptics'
+import { hapticLight } from './hooks/useHaptics'
 
 export default function App() {
   const ws = useXbox()
@@ -58,75 +58,44 @@ export default function App() {
     if (which === 'left') throttledSticks({ leftX: x, leftY: y })
     else throttledSticks({ rightX: x, rightY: y })
   }
-  const quickAction = (btn) => { hapticMedium(); press(btn) }
-
   const isConnected = status.connectionStatus === 'connected'
 
   return (
     <div className="app-shell min-h-[100dvh] w-full max-w-[560px] mx-auto flex flex-col relative">
-      {/* Offline banner */}
-      {isOffline && (
-        <div className="sticky top-0 z-30 bg-red-600 text-white text-xs font-bold text-center py-1.5">Offline — check WiFi (must be same as Xbox)</div>
-      )}
-
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#090b0a]/85 backdrop-blur-2xl">
-        <div className="flex items-center justify-between px-4 pt-3 pb-2.5">
+      <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#090b0a]/90 backdrop-blur-2xl">
+        {isOffline && (
+          <div className="flex items-center justify-between gap-3 bg-red-500/15 px-4 py-2 text-[11px] font-semibold text-red-200">
+            <span>Connection lost. Check that your phone and Xbox are on the same Wi-Fi.</span>
+            <button onClick={() => setShowConnect(true)} className="shrink-0 rounded-full border border-red-200/20 px-3 py-1 text-[10px] font-bold">Reconnect</button>
+          </div>
+        )}
+        <div className="flex items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[15px] border border-emerald-300/15 bg-gradient-to-br from-[#19a329] to-[#0b5a15] shadow-[0_8px_24px_rgba(16,124,16,0.24)]">
-              <span className="text-[19px] font-black tracking-tight text-white">Z</span>
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-emerald-300/15 bg-gradient-to-br from-[#19a329] to-[#0b5a15] shadow-[0_8px_24px_rgba(16,124,16,0.2)]">
+              <span className="text-[18px] font-black tracking-tight text-white">Z</span>
             </div>
             <div className="min-w-0">
-              <h1 className="flex items-center gap-2 text-[17px] font-bold tracking-tight leading-none">
-                Z-Remote <span className="rounded-md border border-white/[0.08] bg-white/[0.04] px-1.5 py-1 text-[8px] font-bold tracking-[0.15em] text-white/45">XBOX</span>
-              </h1>
-              <p className="mt-1.5 flex items-center gap-1.5 truncate text-[10px] font-medium tracking-wide text-white/40">
-                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${isConnected ? status.inputReady ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.65)]' : 'bg-amber-400 animate-pulse' : wsConnected ? 'bg-emerald-400' : 'bg-white/25'}`} />
-                {isNative && supportsNative ? `${mode === 'native' ? 'DIRECT LINK' : 'SERVER LINK'}${isConnected ? (status.inputReady ? '  ·  READY' : '  ·  LINKING') : ''}` : wsConnected ? `WI-FI  ·  ${latency ? `${latency} ms` : 'CONNECTED'}` : 'NOT CONNECTED'}
+              <h1 className="text-[16px] font-bold tracking-tight leading-none">Z-Remote</h1>
+              <p className="mt-1.5 flex items-center gap-1.5 truncate text-[10px] font-medium tracking-wide text-white/45">
+                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${isConnected ? status.inputReady ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse' : wsConnected ? 'bg-blue-400' : 'bg-white/25'}`} />
+                {isConnected ? `${status.connectedConsole?.name || 'Xbox'} · ${status.inputReady ? 'Ready' : 'Connecting'}` : wsConnected ? `Server connected · ${latency ? `${latency} ms` : 'waiting for Xbox'}` : 'Not connected'}
               </p>
             </div>
           </div>
-          <div className="ml-3 flex shrink-0 items-center gap-2">
-            <button onClick={() => quickAction('nexus')} className="ui-icon-button h-10 w-10" title="Xbox button" aria-label="Xbox button">
-              <span className="text-[15px] font-black">X</span>
-            </button>
-            <button onClick={() => setShowConnect(v => !v)}
-              className={`flex h-10 items-center gap-2 rounded-[13px] border px-3 text-[11px] font-bold transition active:scale-95 ${isConnected ? 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300' : 'border-white/[0.1] bg-white/[0.06] text-white/85 hover:bg-white/[0.1]'}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${isConnected ? 'bg-emerald-400' : 'bg-white/35'}`} />
-              {isConnected ? (status.inputReady ? 'Ready' : 'Linking') : 'Connect'}
-            </button>
-          </div>
-        </div>
-
-        {/* Quick bar - always visible */}
-        <div className="px-4 pb-3">
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
-            {[
-              { id: 'guide', label: 'Guide', btn: 'nexus', icon: '⌘' },
-              { id: 'select', label: 'Select', btn: 'a', icon: 'A' },
-              { id: 'view', label: 'View', btn: 'view', icon: '▭' },
-              { id: 'menu', label: 'Menu', btn: 'menu', icon: '☰' },
-              { id: 'up', label: 'Up', btn: 'up', icon: '↑' },
-              { id: 'down', label: 'Down', btn: 'down', icon: '↓' },
-              { id: 'back', label: 'Back', btn: 'b', icon: '↩' },
-            ].map(q => (
-              <button key={q.id} onClick={() => quickAction(q.btn)}
-                className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.035] px-3.5 text-[11px] font-semibold text-white/75 transition hover:bg-white/[0.07] active:scale-[0.97] active:bg-emerald-500/15">
-                <span className="text-[11px] opacity-60">{q.icon}</span> {q.label}
-              </button>
-            ))}
-            <button onClick={() => { hapticLight(); powerOff() }}
-              className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-red-400/15 bg-red-400/[0.07] px-3.5 text-[11px] font-semibold text-red-300 transition hover:bg-red-400/[0.12] active:scale-95">⏻ Power</button>
-          </div>
+          <button onClick={() => setShowConnect(v => !v)} aria-expanded={showConnect}
+            className={`flex h-10 shrink-0 items-center gap-2 rounded-[13px] border px-3.5 text-[11px] font-bold transition active:scale-95 ${isConnected ? 'border-white/[0.1] bg-white/[0.06] text-white/85 hover:bg-white/[0.1]' : 'border-emerald-400/25 bg-emerald-500 text-white shadow-[0_4px_14px_rgba(16,124,16,0.2)] hover:bg-emerald-400'}`}>
+            {showConnect ? (isConnected ? 'Done' : 'Close') : (isConnected ? 'Manage' : 'Connect')}
+          </button>
         </div>
       </header>
 
       <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col gap-4 px-4 pb-28 pt-4">
-        {showTips && (
+        {showTips && !isConnected && (
           <div className="flex items-start justify-between gap-3 rounded-[18px] border border-amber-300/15 bg-amber-300/[0.07] p-3.5">
             <div className="flex gap-2.5">
               <span className="mt-0.5 text-amber-300">ⓘ</span>
-              <p className="text-[11px] leading-relaxed text-amber-100/75">Allow connections on Xbox: <b className="text-amber-100">Settings → Devices & connections → Remote features → Allow from any device</b>.</p>
+              <p className="text-[11px] leading-relaxed text-amber-100/75">First time? Enable Remote features on your Xbox, then scan for your console. See setup tips below if you need help.</p>
             </div>
             <button onClick={() => { localStorage.setItem('zremote_has_seen_tips','1'); setShowTips(false) }} aria-label="Dismiss setup tip" className="ui-icon-button h-7 w-7 shrink-0 rounded-full text-xs">✕</button>
           </div>
@@ -157,8 +126,8 @@ export default function App() {
         {/* Primary control modes */}
         <div role="tablist" aria-label="Controller modes" className="grid grid-cols-4 gap-1 rounded-[18px] border border-white/[0.06] bg-[#101311]/90 p-1.5 shadow-inner shadow-black/20">
           {[
-            { id: 'pad', label: 'Controller', icon: '⌘' },
-            { id: 'sticks', label: 'Touch', icon: '◎' },
+            { id: 'pad', label: 'Controller', icon: '🎮' },
+            { id: 'sticks', label: 'Sticks', icon: '◎' },
             { id: 'media', label: 'Media', icon: '▶' },
             { id: 'type', label: 'Keyboard', icon: '⌨' },
           ].map(t => (
@@ -186,10 +155,14 @@ export default function App() {
                 className={`flex-1 h-11 rounded-[14px] border text-[11px] font-bold tracking-[0.14em] transition active:scale-[0.98] ${held.right ? 'border-emerald-300/25 bg-emerald-500/20 text-emerald-200' : 'border-white/[0.08] bg-white/[0.035] text-white/65'}`}>RB</button>
             </div>
             <div className="ui-card p-4">
+              <p className="mb-2 text-center text-[10px] font-bold uppercase tracking-[0.16em] text-white/35">System controls</p>
               <div className="mb-3 flex items-center justify-center gap-2.5">
                 <button onClick={() => press('view')} aria-label="View" className="ui-icon-button h-11 min-w-[54px] px-3 text-[9px] font-bold tracking-[0.14em]">VIEW</button>
                 <button onClick={() => press('nexus')} aria-label="Xbox guide" className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-gradient-to-br from-[#f8fff8] to-[#a8b3a9] text-[16px] font-black text-[#0c160d] shadow-[0_5px_18px_rgba(255,255,255,0.12)] transition active:scale-95">X</button>
                 <button onClick={() => press('menu')} aria-label="Menu" className="ui-icon-button h-11 min-w-[54px] px-3 text-[9px] font-bold tracking-[0.14em]">MENU</button>
+              </div>
+              <div className="mb-2 flex items-center justify-between gap-2 px-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/30">
+                <span>Direction pad</span><span>Action buttons</span>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <DPad onPress={press} onHold={hold} />
@@ -201,12 +174,9 @@ export default function App() {
                 <button onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId) } catch {}; throttledSticks({ rightTrigger: 1 }) }} onPointerUp={() => throttledSticks({ rightTrigger: 0 })} onPointerCancel={() => throttledSticks({ rightTrigger: 0 })} onLostPointerCapture={() => throttledSticks({ rightTrigger: 0 })} className="flex-1 h-11 rounded-[14px] border border-white/[0.08] bg-white/[0.035] text-[11px] font-semibold tracking-wide text-white/65 transition active:border-emerald-400/20 active:bg-emerald-400/[0.08]">RT — pull</button>
               </div>
             </div>
-            <div className="ui-card-muted p-3">
-              <p className="text-[11px] font-black tracking-[0.14em] text-white/40">BROWSING TIPS</p>
-              <div className="grid grid-cols-2 gap-2 mt-2 text-xs">
-                <div className="rounded-[14px] border border-white/[0.06] bg-white/[0.025] p-3"><p className="font-bold">Edge / Apps</p><p className="text-white/40 leading-relaxed mt-1">D-Pad to move, <b className="text-white/70">A</b> select, <b className="text-white/70">B</b> back. Sticks for smooth scroll.</p></div>
-                <div className="rounded-[14px] border border-white/[0.06] bg-white/[0.025] p-3"><p className="font-bold">Dashboard</p><p className="text-white/40 leading-relaxed mt-1"><b className="text-white/70">Hold D-Pad</b> repeats. <b className="text-white/70">View/Menu</b> for options.</p></div>
-              </div>
+            <div className="ui-card-muted flex items-center gap-2.5 px-3.5 py-3 text-[11px] leading-relaxed text-white/45">
+              <span aria-hidden="true" className="text-emerald-300">✦</span>
+              <p><b className="text-white/70">Tip:</b> Hold a direction to repeat. Use Sticks for smooth scrolling in Edge and apps.</p>
             </div>
           </div>
         )}
@@ -224,7 +194,7 @@ export default function App() {
               </div>
               <p className="text-[11px] text-white/25 text-center mt-2">Left = scroll • Right = secondary — 60fps, keep phone awake</p>
             </div>
-            <Touchpad onSwipe={press} onTap={() => press('a')} onHold={(h) => hold('menu', h)} />
+            <Touchpad onSwipe={browserSwipe} onTap={() => press('a')} onHold={(h) => hold('menu', h)} />
             <div className="rounded-[18px] border border-sky-400/10 bg-sky-400/[0.055] p-3.5 flex gap-3">
               <div className="w-8 h-8 rounded-[10px] bg-blue-500/20 flex items-center justify-center shrink-0">💡</div>
               <p className="text-xs text-blue-200/80 leading-relaxed"><b className="text-blue-200">Smooth:</b> Drag slowly for pixel-precise Edge/YouTube. Haptics + 32ms throttle keeps Xbox happy.</p>
@@ -235,13 +205,12 @@ export default function App() {
         {tab === 'media' && (
           <div id="panel-media" role="tabpanel" aria-labelledby="tab-media" className="space-y-3">
             <div className="ui-card p-4"><MediaControls onMedia={sendMedia} onIr={sendIr} /></div>
-            <div className="ui-card-muted p-3">
-              <p className="text-[11px] font-black tracking-[0.14em] text-white/40">QUICK ACTIONS</p>
-              <div className="grid grid-cols-2 gap-2 mt-2">
-                {[['Guide','nexus'],['Home','a'],['Search','view'],['Parties','menu']].map(([label, btn]) => (
-                  <button key={label} onClick={() => press(btn)} className="h-11 rounded-[14px] border border-white/[0.07] bg-white/[0.035] text-sm font-semibold text-white/75 transition hover:bg-white/[0.07] active:scale-[0.98]">{label}</button>
-                ))}
+            <div className="ui-card-muted flex items-center justify-between gap-3 p-3.5">
+              <div>
+                <p className="text-xs font-semibold text-white/75">Console power</p>
+                <p className="mt-0.5 text-[10px] text-white/35">Turn off the Xbox when you’re finished.</p>
               </div>
+              <button onClick={() => { if (window.confirm('Turn off your Xbox?')) powerOff() }} className="h-10 shrink-0 rounded-[12px] border border-red-400/20 bg-red-400/[0.08] px-3.5 text-xs font-bold text-red-300 transition hover:bg-red-400/[0.14] active:scale-95">Power off</button>
             </div>
           </div>
         )}
